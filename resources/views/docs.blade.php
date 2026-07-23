@@ -684,5 +684,6 @@ function setTheme(theme) {
         });
     </script>
 
+    @include('partials.toast')
 </body>
 </html>
