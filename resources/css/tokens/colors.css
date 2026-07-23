@@ -1,53 +1,27 @@
-/* ==========================================================================
-   🎨 THEME: COLORS — Custom brand color palette
-   ==========================================================================
-   💡 --color-*: initial DISABLES ALL of Tailwind v4's default colors
-      (red-50..950, blue-50..950, slate, gray, zinc, etc.).
-      ONLY the colors defined below will exist as utilities.
-   ==========================================================================
-   📚 Docs: https://tailwindcss.com/docs/theme#overriding-the-default-theme
-   ========================================================================== */
-
 @theme {
-    /* ⚡ DISABLE ALL DEFAULT TAILWIND COLORS — USE ONLY OUR CUSTOM PALETTE */
     --color-*: initial;
 
-    /* ---- Brand palette — Shubham International Hospital ---- */
     --color-brand-50: oklch(98.4% 0.014 180.7);
     --color-brand-100: oklch(95.3% 0.050 180.8);
     --color-brand-200: oklch(91.0% 0.093 180.4);
     --color-brand-300: oklch(85.5% 0.125 181.1);
     --color-brand-400: oklch(78.5% 0.133 181.9);
-    --color-brand-500: oklch(53.2% 0.088 193.8); /* Primary teal — buttons, links, headers */
-    --color-brand-600: oklch(46.0% 0.076 193.6); /* Hover states */
-    --color-brand-700: oklch(38.2% 0.062 193.3); /* Pressed states */
-    --color-brand-800: oklch(30.3% 0.048 194.9); /* Footer bg */
-    --color-brand-900: oklch(21.8% 0.034 195.0); /* Extreme contrast */
+    --color-brand-500: oklch(53.2% 0.088 193.8);
+    --color-brand-600: oklch(46.0% 0.076 193.6);
+    --color-brand-700: oklch(38.2% 0.062 193.3);
+    --color-brand-800: oklch(30.3% 0.048 194.9);
+    --color-brand-900: oklch(21.8% 0.034 195.0);
 
-    /* ---- Neutral palette — text, backgrounds, cards, dividers ---- */
-    --color-neutral-50: oklch(98.5% 0.002 247.8);
-    --color-neutral-100: oklch(98.2% 0.004 179.7); /* ✨ Page background (light mode) */
-    --color-neutral-200: oklch(94.1% 0.008 186.9); /* Card borders, dividers */
-    --color-neutral-300: oklch(86.5% 0.011 197.0); /* Disabled text, placeholder */
-    --color-neutral-400: oklch(70.4% 0.017 196.8); /* Secondary text, meta */
-    --color-neutral-500: oklch(48.0% 0.029 196.2); /* ✨ Body text colour */
-    --color-neutral-600: oklch(41.1% 0.025 196.2); /* Headings */
-    --color-neutral-700: oklch(34.6% 0.021 196.2); /* Strong headings */
+    --color-neutral-100: oklch(98.2% 0.004 179.7);
+    --color-neutral-200: oklch(94.1% 0.008 186.9);
+    --color-neutral-300: oklch(86.5% 0.011 197.0);
+    --color-neutral-400: oklch(70.4% 0.017 196.8);
+    --color-neutral-500: oklch(48.0% 0.029 196.2);
+    --color-neutral-600: oklch(41.1% 0.025 196.2);
+    --color-neutral-700: oklch(34.6% 0.021 196.2);
     --color-neutral-800: oklch(27.6% 0.020 196.0);
-    --color-neutral-900: oklch(23.0% 0.030 222.3); /* ✨ Heading colour */
+    --color-neutral-900: oklch(23.0% 0.030 222.3);
 
-    /* ---- Semantic colours — success, warning, error, info ---- */
-    --color-success-50: oklch(98.2% 0.018 155.8);
-    --color-success-500: oklch(72.3% 0.192 149.6);
-    --color-warning-50: oklch(98.7% 0.021 95.3);
-    --color-warning-500: oklch(76.9% 0.165 70.1);
-    --color-error-50: oklch(97.1% 0.013 17.4);
-    --color-error-500: oklch(63.7% 0.208 25.3);
-    --color-info-50: oklch(97.0% 0.014 254.6);
-    --color-info-500: oklch(62.3% 0.188 259.8);
-
-    /* ---- Surface & overlay — modals, cards, backdrops ---- */
     --color-surface: oklch(100.0% 0.000 0);
     --color-surface-secondary: oklch(98.2% 0.004 179.7);
-    --color-overlay: rgb(0 0 0 / 0.4);
 }

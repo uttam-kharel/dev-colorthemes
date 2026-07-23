@@ -1,52 +1,19 @@
-/* ==========================================================================
-   🔤 THEME: TYPOGRAPHY — Font families, type scale, weights, tracking
-   ==========================================================================
-   💡 These tokens generate font-*, text-*, font-weight-*, tracking-*
-      utility classes. All values reference the self-hosted Poppins font
-      defined in ../font.css.
-   ========================================================================== */
-
 @theme {
-    /* ---- Font families ---- */
-    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code',
-        'SF Mono', 'Fira Code', monospace;
 
-    /* ---- Type scale ---- */
     --text-xs: 0.75rem;
-    --text-xs--line-height: 1rem;
     --text-sm: 0.875rem;
-    --text-sm--line-height: 1.25rem;
     --text-base: 1rem;
-    --text-base--line-height: 1.5rem;
     --text-lg: 1.125rem;
-    --text-lg--line-height: 1.75rem;
     --text-xl: 1.25rem;
-    --text-xl--line-height: 1.75rem;
     --text-2xl: 1.5rem;
-    --text-2xl--line-height: 2rem;
     --text-3xl: 1.875rem;
-    --text-3xl--line-height: 2.25rem;
     --text-4xl: 2.25rem;
-    --text-4xl--line-height: 2.5rem;
     --text-5xl: 3rem;
-    --text-5xl--line-height: 1.2;
-    --text-6xl: 3.75rem;
-    --text-6xl--line-height: 1.1;
 
-    /* ---- Font weights ---- */
-    --font-weight-light: 300;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
-
-    /* ---- Letter spacing ---- */
-    --tracking-tight: -0.025em;
-    --tracking-normal: 0em;
-    --tracking-wide: 0.025em;
-    --tracking-wider: 0.05em;
 }

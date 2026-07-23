@@ -1,82 +1,15 @@
-/* ==========================================================================
-   🎨 MAIN ENTRY: app.css
-   Shubham International Hospital — Tailwind CSS v4
-   ==========================================================================
-   📚 Docs: tailwindcss.com/docs/theme · docs/dark-mode · docs/adding-custom-styles
-            docs/functions-and-directives · docs/preflight · docs/responsive-design
-            docs/hover-focus-and-other-states · docs/detecting-classes-in-source-files
-
-   💡 Architecture (7 layers, least → most specific):
-     1. Tailwind      — preflight reset + utility generator
-     2. Source paths  — where to scan for utility class usage
-     3. Variants      — dark mode, high-contrast, etc.
-     4. Tokens        — @theme design tokens (colors, typography, spacing, etc.)
-     5. Base          — @layer base: reset, globals, typography defaults
-     6. Components    — @layer components: reusable UI patterns
-     7. Utilities     — @utility shortcuts + helper classes
-     8. Themes        — color scheme overrides (dark, light, high-contrast)
-   ========================================================================== */
-
-/* =====================================================================
-   1. TAILWIND CSS v4 — preflight reset + default theme + utility gen
-   ===================================================================== */
 @import "tailwindcss";
 
-/* =====================================================================
-   2. SOURCE PATHS — where to scan for utility class usage
-   ===================================================================== */
-@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
-@source "../../storage/framework/views/*.php";
 @source "../views";
 @source "../js";
 
-/* =====================================================================
-   3. VARIANTS — Custom state variants
-      🌙 dark:            Add .dark class to <html> for dark mode.
-      ♿ high-contrast:    Add .high-contrast class to <html> for WCAG AAA.
-      💡 Combine: .high-contrast.dark for high-contrast dark mode.
-      Toggle via:
-        document.documentElement.classList.toggle("dark")
-        document.documentElement.classList.toggle("high-contrast")
-   ===================================================================== */
+/* 🌙 Dark mode — add .dark class to <html> */
 @custom-variant dark (&:where(.dark, .dark *));
-@custom-variant high-contrast (&:where(.high-contrast, .high-contrast *));
 
-/* =====================================================================
-   4. TOKENS — @theme design tokens by namespace
-      ⚠ --color-*: initial in colors.css disables ALL Tailwind defaults.
-         Only our custom brand palette is available.
-      Barrel: ./tokens/index.css (fonts → colors → typography → spacing → radius → shadows → animations)
-   ===================================================================== */
-@import "./tokens/index.css";
+/* 🎨 Design tokens — brand colors & typography */
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
 
-/* =====================================================================
-   5. BASE — @layer base: reset, globals, typography defaults
-      Extends Tailwind's preflight with project-specific element styles.
-   ===================================================================== */
-@import "./base/index.css";
-
-/* =====================================================================
-   6. COMPONENTS — @layer components: reusable UI patterns
-      Each component gets its own file for focused editing.
-   ===================================================================== */
-@import "./components/index.css";
-
-/* =====================================================================
-   7. UTILITIES — @utility shortcuts + helper classes
-      scrollbar, text helpers, layout helpers, @utility shortcuts
-   ===================================================================== */
-@import "./utilities/index.css";
-
-/* =====================================================================
-   8. THEMES — Color scheme overrides (light/dark/hospital/high-contrast)
-      💡 Light is default. Dark activates with .dark class on <html>.
-      🎯 Barrel: ./themes/index.css imports all theme files.
-         Add new themes by creating a CSS file + adding @import to index.css.
-   ===================================================================== */
-@import "./themes/index.css";
-
-/* =====================================================================
-   🌟 PAGE-SPECIFIC OVERRIDES
-   One-off styles that don't belong anywhere else. Remove when > 1 use.
-   ===================================================================== */
+/* 🌓 Theme overrides — light (default) & dark */
+@import "./themes/light.css";
+@import "./themes/dark.css";
