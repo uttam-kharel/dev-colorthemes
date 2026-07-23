@@ -39,10 +39,8 @@
     overflow: hidden;
     padding-top: 4rem;
     padding-bottom: 4rem;
-}
 
-@media (min-width: 640px) {
-    .page-header {
+    @media (min-width: 640px) {
         padding-top: 6rem;
         padding-bottom: 6rem;
     }
@@ -51,10 +49,8 @@
 @utility cta-section {
     padding-top: 4rem;
     padding-bottom: 4rem;
-}
 
-@media (min-width: 640px) {
-    .cta-section {
+    @media (min-width: 640px) {
         padding-top: 5rem;
         padding-bottom: 5rem;
     }
@@ -71,10 +67,8 @@
     padding: 3.5rem 2rem;
     text-align: center;
     box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-}
 
-@media (min-width: 640px) {
-    .cta-banner {
+    @media (min-width: 640px) {
         padding: 5rem 3.5rem;
     }
 }
@@ -84,11 +78,11 @@
     padding: 0.5rem;
     color: var(--color-neutral-500);
     transition: color 0.2s ease, background-color 0.2s ease;
-}
 
-.dark-toggle:hover {
-    background-color: var(--color-neutral-200);
-    color: var(--color-neutral-700);
+    &:hover {
+        background-color: var(--color-neutral-200);
+        color: var(--color-neutral-700);
+    }
 }
 
 @utility footer-link {
@@ -96,10 +90,10 @@
     line-height: 1.25rem;
     color: var(--color-neutral-500);
     transition: color 0.2s ease;
-}
 
-.footer-link:hover {
-    color: var(--color-brand-500);
+    &:hover {
+        color: var(--color-brand-500);
+    }
 }
 
 @utility admin-card {
@@ -126,17 +120,13 @@
     max-width: 80rem;
     padding-left: 1rem;
     padding-right: 1rem;
-}
 
-@media (min-width: 640px) {
-    .container-page {
+    @media (min-width: 640px) {
         padding-left: 1.5rem;
         padding-right: 1.5rem;
     }
-}
 
-@media (min-width: 1024px) {
-    .container-page {
+    @media (min-width: 1024px) {
         padding-left: 2rem;
         padding-right: 2rem;
     }
@@ -187,24 +177,14 @@
     color: var(--color-neutral-900);
     transition: color 0.2s ease, background-color 0.2s ease,
         border-color 0.2s ease, box-shadow 0.2s ease;
-}
 
-.form-field::placeholder {
-    color: var(--color-neutral-400);
-}
+    &::placeholder {
+        color: var(--color-neutral-400);
+    }
 
-.form-field:focus {
-    border-color: var(--color-brand-500);
-    outline: none;
-    box-shadow: 0 0 0 3px rgb(14 124 123 / 0.2);
-}
-
-.dark .form-field {
-    border-color: var(--color-neutral-200);
-    background-color: var(--color-surface-secondary);
-    color: var(--color-neutral-800);
-}
-
-.dark .form-field::placeholder {
-    color: var(--color-neutral-500);
+    &:focus {
+        border-color: var(--color-brand-500);
+        outline: none;
+        box-shadow: 0 0 0 3px rgb(14 124 123 / 0.2);
+    }
 }

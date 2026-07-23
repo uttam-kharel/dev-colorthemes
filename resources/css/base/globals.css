@@ -1,7 +1,7 @@
 /* ==========================================================================
    🌍 BASE: GLOBALS — Body defaults, selection, scroll behaviour
    ==========================================================================
-   💡 ALL colors here use CSS variables defined in theme/colors.css.
+   💡 ALL colors here use CSS variables defined in tokens/colors.css.
       Dark mode overrides are in themes/dark.css — variables auto-adapt.
    ========================================================================== */
 

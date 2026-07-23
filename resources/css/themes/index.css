@@ -6,11 +6,11 @@
       add the @import here. That's it.
    ========================================================================== */
 
-@import './light.css';
-@import './dark.css';
-@import './hospital.css';
+@import "./light.css";
+@import "./dark.css";
+@import "./hospital.css";
+@import "./high-contrast.css";
 
 /* ⚡ Add new theme imports below:
-   @import './high-contrast.css';
-   @import './christmas.css';
+   @import "./christmas.css";
 */

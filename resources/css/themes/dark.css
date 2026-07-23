@@ -154,6 +154,19 @@
     background-color: rgb(14 124 123 / 0.08);
 }
 
+.dark .site-footer {
+    background-color: var(--color-neutral-100);
+    border-top: 1px solid var(--color-neutral-200);
+}
+
+.dark .footer-social a {
+    background-color: rgb(255 255 255 / 0.08);
+}
+
+.dark .footer-bottom a:hover {
+    color: var(--color-brand-500);
+}
+
 .dark ::selection {
     background-color: rgb(45 212 191 / 0.3);
     color: var(--color-neutral-900);

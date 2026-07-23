@@ -10,8 +10,7 @@
      5. Add @import './my-theme.css' to _index.css
      6. Fill in the overrides you need (delete sections you don't override)
    ==========================================================================
-   📚 How it works:
-     - The base values are in ../theme/colors.css (@theme block)
+   📚 How it works:      - The base values are in ../tokens/colors.css (@theme block)
      - This file overrides CSS variables when [theme-selector] is active
      - Mirrors the EXACT section order from tokens.css for easy cross-reference
      - Use "/* ── OVERRIDE ── */" markers to track what's changed

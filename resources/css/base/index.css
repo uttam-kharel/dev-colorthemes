@@ -1,0 +1,10 @@
+/* ==========================================================================
+   🧹 BASE: INDEX
+   Barrel file — imports all base partials in dependency order.
+   ==========================================================================
+   💡 Order matters: reset first → then globals → then typography defaults.
+   ========================================================================== */
+
+@import "./reset.css";
+@import "./globals.css";
+@import "./typography.css";

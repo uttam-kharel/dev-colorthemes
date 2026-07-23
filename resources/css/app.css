@@ -6,88 +6,77 @@
             docs/functions-and-directives · docs/preflight · docs/responsive-design
             docs/hover-focus-and-other-states · docs/detecting-classes-in-source-files
 
-   💡 Import order:
-     1. Tailwind CSS + source paths + variants + plugins
-     2. Fonts + design tokens → base → components → utilities → color modes
+   💡 Architecture (7 layers, least → most specific):
+     1. Tailwind      — preflight reset + utility generator
+     2. Source paths  — where to scan for utility class usage
+     3. Variants      — dark mode, high-contrast, etc.
+     4. Tokens        — @theme design tokens (colors, typography, spacing, etc.)
+     5. Base          — @layer base: reset, globals, typography defaults
+     6. Components    — @layer components: reusable UI patterns
+     7. Utilities     — @utility shortcuts + helper classes
+     8. Themes        — color scheme overrides (dark, light, high-contrast)
    ========================================================================== */
 
 /* =====================================================================
    1. TAILWIND CSS v4 — preflight reset + default theme + utility gen
    ===================================================================== */
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /* =====================================================================
    2. SOURCE PATHS — where to scan for utility class usage
    ===================================================================== */
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../views';
-@source '../js';
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../views";
+@source "../js";
 
 /* =====================================================================
-   3. VARIANTS — @custom-variant dark mode (class-based strategy)
-      Toggle via: document.documentElement.classList.toggle('dark')
+   3. VARIANTS — Custom state variants
+      🌙 dark:            Add .dark class to <html> for dark mode.
+      ♿ high-contrast:    Add .high-contrast class to <html> for WCAG AAA.
+      💡 Combine: .high-contrast.dark for high-contrast dark mode.
+      Toggle via:
+        document.documentElement.classList.toggle("dark")
+        document.documentElement.classList.toggle("high-contrast")
    ===================================================================== */
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant high-contrast (&:where(.high-contrast, .high-contrast *));
 
 /* =====================================================================
-   4. PLUGINS — @plugin for legacy v3 (uncomment when needed)
-      ⚡ @plugin "@tailwindcss/typography";
-      ⚡ @plugin "@tailwindcss/forms";
-   ===================================================================== */
-
-/* =====================================================================
-   5. FONTS — @font-face for self-hosted Poppins
-   ===================================================================== */
-@import './theme/fonts.css';
-
-/* =====================================================================
-   6. THEME — @theme design tokens by namespace
+   4. TOKENS — @theme design tokens by namespace
       ⚠ --color-*: initial in colors.css disables ALL Tailwind defaults.
-         Only our custom brand colors are available.
-      Files: colors.css, typography.css, spacing.css, radius.css,
-             shadows.css, animations.css
+         Only our custom brand palette is available.
+      Barrel: ./tokens/index.css (fonts → colors → typography → spacing → radius → shadows → animations)
    ===================================================================== */
-@import './theme/index.css';
+@import "./tokens/index.css";
 
 /* =====================================================================
-   7. BASE — @layer base: reset, globals, typography defaults
+   5. BASE — @layer base: reset, globals, typography defaults
       Extends Tailwind's preflight with project-specific element styles.
    ===================================================================== */
-@import './base/reset.css';
-@import './base/globals.css';
-@import './base/typography.css';
+@import "./base/index.css";
 
 /* =====================================================================
-   8. COMPONENTS — @layer components: reusable UI patterns
+   6. COMPONENTS — @layer components: reusable UI patterns
       Each component gets its own file for focused editing.
    ===================================================================== */
-@import './components/button.css';
-@import './components/card.css';
-@import './components/form.css';
-@import './components/modal.css';
-@import './components/header.css';
-@import './components/sidebar.css';
-@import './components/table.css';
+@import "./components/index.css";
 
 /* =====================================================================
-   9. UTILITIES — @utility shortcuts + custom utility classes
-      Files: scrollbar.css, text.css, helpers.css, shortcuts.css
+   7. UTILITIES — @utility shortcuts + helper classes
+      scrollbar, text helpers, layout helpers, @utility shortcuts
    ===================================================================== */
-@import './utilities/scrollbar.css';
-@import './utilities/text.css';
-@import './utilities/helpers.css';
-@import './utilities/shortcuts.css';
+@import "./utilities/index.css";
 
 /* =====================================================================
-   10. THEMES — light/dark/hospital-specific overrides
-       💡 Light is default. Dark activates with .dark class on <html>.
-       💡 Barrel file: ./themes/_index.css imports all theme files.
-          Add new themes by creating a file + adding @import to _index.css.
+   8. THEMES — Color scheme overrides (light/dark/hospital/high-contrast)
+      💡 Light is default. Dark activates with .dark class on <html>.
+      🎯 Barrel: ./themes/index.css imports all theme files.
+         Add new themes by creating a CSS file + adding @import to index.css.
    ===================================================================== */
-@import './themes/_index.css';
+@import "./themes/index.css";
 
 /* =====================================================================
    🌟 PAGE-SPECIFIC OVERRIDES
-   One-off styles that don't belong anywhere else.
+   One-off styles that don't belong anywhere else. Remove when > 1 use.
    ===================================================================== */
