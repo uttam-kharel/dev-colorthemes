@@ -1,0 +1,184 @@
+/* ==========================================================================
+   📋 COMPONENTS: FORMS
+   Input fields, textareas, selects, checkboxes, radios, labels, validation.
+   ==========================================================================
+   💡 These supplement Tailwind's form reset. Use them for consistent
+   styling across the landing page AND admin panel.
+   ========================================================================== */
+
+@layer components {
+    /* --------------------------------------------------------------------
+      Form group — wraps a label + input for consistent spacing
+      -------------------------------------------------------------------- */
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        margin-bottom: 1rem;
+    }
+
+    /* --------------------------------------------------------------------
+      Label
+      -------------------------------------------------------------------- */
+    .form-label {
+        font-size: var(--text-sm);
+        font-weight: var(--font-weight-medium);
+        color: var(--color-neutral-700);
+    }
+
+    /* --------------------------------------------------------------------
+      Required indicator
+      -------------------------------------------------------------------- */
+    .form-label .required {
+        color: var(--color-error-500);
+        margin-left: 2px;
+    }
+
+    /* --------------------------------------------------------------------
+      Input, textarea, select — shared base
+      -------------------------------------------------------------------- */
+    .form-input,
+    .form-textarea,
+    .form-select {
+        width: 100%;
+        padding: 0.625rem 0.875rem;
+        font-size: var(--text-sm);
+        font-family: var(--font-sans);
+        color: var(--color-neutral-800);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-neutral-300);
+        border-radius: var(--radius-md);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        outline: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+        color: var(--color-neutral-400);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+        border-color: var(--color-brand-400);
+        box-shadow: 0 0 0 3px rgb(14 124 123 / 0.15);
+    }
+
+    /* --------------------------------------------------------------------
+      Textarea — taller by default
+      -------------------------------------------------------------------- */
+    .form-textarea {
+        min-height: 7.5rem; /* 120px */
+        resize: vertical;
+    }
+
+    /* --------------------------------------------------------------------
+      Select — custom arrow
+      -------------------------------------------------------------------- */
+    .form-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%234b6363' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1rem;
+        padding-right: 2.5rem;
+    }
+
+    /* --------------------------------------------------------------------
+      Checkbox & Radio
+      -------------------------------------------------------------------- */
+    .form-checkbox,
+    .form-radio {
+        appearance: none;
+        width: 1.125rem;
+        height: 1.125rem;
+        border: 1px solid var(--color-neutral-300);
+        background-color: var(--color-surface);
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .form-checkbox {
+        border-radius: 0.25rem;
+    }
+    .form-radio {
+        border-radius: 50%;
+    }
+
+    .form-checkbox:checked {
+        background-color: var(--color-brand-500);
+        border-color: var(--color-brand-500);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    .form-radio:checked {
+        background-color: var(--color-brand-500);
+        border-color: var(--color-brand-500);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' fill='white' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='4'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    .form-checkbox:focus-visible,
+    .form-radio:focus-visible {
+        outline: 2px solid var(--color-brand-500);
+        outline-offset: 2px;
+    }
+
+    /* --------------------------------------------------------------------
+      Inline label — for checkbox / radio groups
+      -------------------------------------------------------------------- */
+    .form-inline-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: var(--text-sm);
+        color: var(--color-neutral-700);
+        cursor: pointer;
+    }
+
+    /* --------------------------------------------------------------------
+      Validation states
+      -------------------------------------------------------------------- */
+    .form-input.is-error,
+    .form-textarea.is-error,
+    .form-select.is-error {
+        border-color: var(--color-error-500);
+    }
+    .form-input.is-error:focus,
+    .form-textarea.is-error:focus,
+    .form-select.is-error:focus {
+        box-shadow: 0 0 0 3px rgb(239 68 68 / 0.15);
+    }
+
+    .form-error {
+        font-size: var(--text-xs);
+        color: var(--color-error-500);
+        margin-top: 0.25rem;
+    }
+
+    .form-hint {
+        font-size: var(--text-xs);
+        color: var(--color-neutral-400);
+        margin-top: 0.25rem;
+    }
+
+    /* --------------------------------------------------------------------
+      Input group — input + button side by side (e.g., newsletter)
+      -------------------------------------------------------------------- */
+    .form-input-group {
+        display: flex;
+        gap: 0;
+    }
+    .form-input-group .form-input {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    .form-input-group .btn {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

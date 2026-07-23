@@ -1,0 +1,85 @@
+/* ==========================================================================
+   🧰 UTILITIES: HELPERS — Wrapper, section, divider, status, skeleton
+   ==========================================================================
+   💡 Only add classes here that are used 3+ times across the project.
+   ========================================================================== */
+
+.wrapper {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    max-width: var(--spacing-container-xl);
+}
+
+.wrapper-sm { max-width: var(--spacing-container-sm); }
+.wrapper-md { max-width: var(--spacing-container); }
+.wrapper-lg { max-width: var(--spacing-container-lg); }
+
+.section {
+    padding-top: var(--spacing-section);
+    padding-bottom: var(--spacing-section);
+}
+
+.section-sm {
+    padding-top: var(--spacing-section-sm);
+    padding-bottom: var(--spacing-section-sm);
+}
+
+.section-lg {
+    padding-top: var(--spacing-section-lg);
+    padding-bottom: var(--spacing-section-lg);
+}
+
+.divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-neutral-200);
+    margin: 0;
+    border: 0;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.spacer { flex: 1; }
+
+.status-dot {
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background-color: var(--color-neutral-300);
+    flex-shrink: 0;
+}
+
+.status-dot--online { background-color: var(--color-success-500); }
+.status-dot--away { background-color: var(--color-warning-500); }
+.status-dot--busy { background-color: var(--color-error-500); }
+
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--color-neutral-200) 25%,
+        var(--color-neutral-100) 50%,
+        var(--color-neutral-200) 75%
+    );
+    background-size: 200% 100%;
+    border-radius: var(--radius-md);
+    animation: shimmer 1.5s infinite linear;
+}
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: oklch(100.0% 0.000 0) !important; color: oklch(0.0% 0.000 0) !important; }
+}

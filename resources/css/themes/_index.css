@@ -1,0 +1,16 @@
+/* ==========================================================================
+   📂 THEMES: INDEX
+   Barrel file — imports all color scheme themes.
+   ==========================================================================
+   💡 Adding a new theme? Create a new file using _template.css and
+      add the @import here. That's it.
+   ========================================================================== */
+
+@import './light.css';
+@import './dark.css';
+@import './hospital.css';
+
+/* ⚡ Add new theme imports below:
+   @import './high-contrast.css';
+   @import './christmas.css';
+*/

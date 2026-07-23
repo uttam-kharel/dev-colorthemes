@@ -1,0 +1,20 @@
+/* ==========================================================================
+   📏 THEME: SPACING — Custom spacing values
+   ==========================================================================
+   💡 Tailwind v4 includes a default spacing scale (0..96). These values
+      EXTEND the defaults with project-specific spacing tokens.
+   ========================================================================== */
+
+@theme {
+    --spacing-section-sm: 3rem;
+    --spacing-section: 5rem;
+    --spacing-section-lg: 8rem;
+    --spacing-card: 1.5rem;
+    --spacing-card-lg: 2rem;
+    --spacing-container-sm: 640px;
+    --spacing-container: 768px;
+    --spacing-container-lg: 1024px;
+    --spacing-container-xl: 1280px;
+    --spacing-sidebar: 16rem;
+    --spacing-sidebar-lg: 18rem;
+}

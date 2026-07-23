@@ -1,10 +1,93 @@
+/* ==========================================================================
+   🎨 MAIN ENTRY: app.css
+   Shubham International Hospital — Tailwind CSS v4
+   ==========================================================================
+   📚 Docs: tailwindcss.com/docs/theme · docs/dark-mode · docs/adding-custom-styles
+            docs/functions-and-directives · docs/preflight · docs/responsive-design
+            docs/hover-focus-and-other-states · docs/detecting-classes-in-source-files
+
+   💡 Import order:
+     1. Tailwind CSS + source paths + variants + plugins
+     2. Fonts + design tokens → base → components → utilities → color modes
+   ========================================================================== */
+
+/* =====================================================================
+   1. TAILWIND CSS v4 — preflight reset + default theme + utility gen
+   ===================================================================== */
 @import 'tailwindcss';
 
+/* =====================================================================
+   2. SOURCE PATHS — where to scan for utility class usage
+   ===================================================================== */
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../js';
 
-@theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-}
+/* =====================================================================
+   3. VARIANTS — @custom-variant dark mode (class-based strategy)
+      Toggle via: document.documentElement.classList.toggle('dark')
+   ===================================================================== */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================================
+   4. PLUGINS — @plugin for legacy v3 (uncomment when needed)
+      ⚡ @plugin "@tailwindcss/typography";
+      ⚡ @plugin "@tailwindcss/forms";
+   ===================================================================== */
+
+/* =====================================================================
+   5. FONTS — @font-face for self-hosted Poppins
+   ===================================================================== */
+@import './theme/fonts.css';
+
+/* =====================================================================
+   6. THEME — @theme design tokens by namespace
+      ⚠ --color-*: initial in colors.css disables ALL Tailwind defaults.
+         Only our custom brand colors are available.
+      Files: colors.css, typography.css, spacing.css, radius.css,
+             shadows.css, animations.css
+   ===================================================================== */
+@import './theme/index.css';
+
+/* =====================================================================
+   7. BASE — @layer base: reset, globals, typography defaults
+      Extends Tailwind's preflight with project-specific element styles.
+   ===================================================================== */
+@import './base/reset.css';
+@import './base/globals.css';
+@import './base/typography.css';
+
+/* =====================================================================
+   8. COMPONENTS — @layer components: reusable UI patterns
+      Each component gets its own file for focused editing.
+   ===================================================================== */
+@import './components/button.css';
+@import './components/card.css';
+@import './components/form.css';
+@import './components/modal.css';
+@import './components/header.css';
+@import './components/sidebar.css';
+@import './components/table.css';
+
+/* =====================================================================
+   9. UTILITIES — @utility shortcuts + custom utility classes
+      Files: scrollbar.css, text.css, helpers.css, shortcuts.css
+   ===================================================================== */
+@import './utilities/scrollbar.css';
+@import './utilities/text.css';
+@import './utilities/helpers.css';
+@import './utilities/shortcuts.css';
+
+/* =====================================================================
+   10. THEMES — light/dark/hospital-specific overrides
+       💡 Light is default. Dark activates with .dark class on <html>.
+       💡 Barrel file: ./themes/_index.css imports all theme files.
+          Add new themes by creating a file + adding @import to _index.css.
+   ===================================================================== */
+@import './themes/_index.css';
+
+/* =====================================================================
+   🌟 PAGE-SPECIFIC OVERRIDES
+   One-off styles that don't belong anywhere else.
+   ===================================================================== */

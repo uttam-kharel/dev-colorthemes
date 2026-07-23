@@ -1,0 +1,221 @@
+/* ==========================================================================
+   📁 COMPONENTS: SIDEBAR (Admin Panel)
+   Vertical navigation sidebar for the admin dashboard.
+   ==========================================================================
+   💡 Usage:
+       <aside class="sidebar">
+         <div class="sidebar-brand">…</div>
+         <nav class="sidebar-nav">
+           <a class="sidebar-link" href="#">Dashboard</a>
+           <a class="sidebar-link is-active" href="#">Appointments</a>
+           <span class="sidebar-label">Reports</span>
+         </nav>
+       </aside>
+   ========================================================================== */
+
+@layer components {
+    /* --------------------------------------------------------------------
+      Sidebar container
+      -------------------------------------------------------------------- */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 40;
+        width: var(--spacing-sidebar);
+        background-color: var(--color-neutral-900);
+        color: var(--color-neutral-100);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        transition: width 0.2s ease;
+    }
+
+    /* Collapsed variant (icon-only mode) */
+    .sidebar-collapsed {
+        width: 4rem; /* 64px — just icons */
+    }
+
+    /* --------------------------------------------------------------------
+      Brand / logo area
+      -------------------------------------------------------------------- */
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid rgb(255 255 255 / 0.08);
+        min-height: 4rem;
+    }
+    .sidebar-brand .brand-icon {
+        width: 2rem;
+        height: 2rem;
+        border-radius: var(--radius-md);
+        background-color: var(--color-brand-500);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: oklch(100.0% 0.000 0);
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+    .sidebar-brand .brand-text {
+        font-weight: var(--font-weight-semibold);
+        font-size: var(--text-sm);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: oklch(100.0% 0.000 0);
+    }
+
+    /* --------------------------------------------------------------------
+      Navigation
+      -------------------------------------------------------------------- */
+    .sidebar-nav {
+        flex: 1;
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+    }
+
+    /* --------------------------------------------------------------------
+      Nav link
+      -------------------------------------------------------------------- */
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.625rem 0.875rem;
+        border-radius: var(--radius-md);
+        color: var(--color-neutral-300);
+        text-decoration: none;
+        font-size: var(--text-sm);
+        font-weight: var(--font-weight-medium);
+        transition: background-color 0.15s ease, color 0.15s ease;
+        white-space: nowrap;
+    }
+    .sidebar-link:hover {
+        background-color: rgb(255 255 255 / 0.06);
+        color: oklch(100.0% 0.000 0);
+        text-decoration: none;
+    }
+    .sidebar-link.is-active {
+        background-color: var(--color-brand-500);
+        color: oklch(100.0% 0.000 0);
+    }
+    .sidebar-link .link-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* --------------------------------------------------------------------
+      Section label
+      -------------------------------------------------------------------- */
+    .sidebar-label {
+        padding: 1rem 0.875rem 0.25rem;
+        font-size: 0.6875rem;
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--color-neutral-400);
+    }
+
+    /* --------------------------------------------------------------------
+      Footer / user area at the bottom of sidebar
+      -------------------------------------------------------------------- */
+    .sidebar-footer {
+        padding: 0.75rem;
+        border-top: 1px solid rgb(255 255 255 / 0.08);
+    }
+    .sidebar-user {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0.625rem;
+        border-radius: var(--radius-md);
+        color: var(--color-neutral-300);
+        font-size: var(--text-sm);
+        transition: background-color 0.15s ease;
+    }
+    .sidebar-user:hover {
+        background-color: rgb(255 255 255 / 0.06);
+    }
+    .sidebar-user .user-avatar {
+        width: 2rem;
+        height: 2rem;
+        border-radius: var(--radius-full);
+        background-color: var(--color-brand-400);
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: var(--font-weight-semibold);
+        color: oklch(100.0% 0.000 0);
+    }
+}
+
+/* ==========================================================================
+   📱 MOBILE OFF-CANVAS SIDEBAR
+   Slide-in navigation panel for mobile and tablet screens.
+   ==========================================================================
+   💡 Usage:
+       <div class="mobile-sidebar-overlay" data-close-mobile-menu></div>
+       <div class="mobile-sidebar-panel">
+         <nav>…</nav>
+       </div>
+       <button data-toggle-mobile-menu>☰</button>
+   ========================================================================== */
+
+/* --------------------------------------------------------------------
+   Overlay — dark backdrop
+   -------------------------------------------------------------------- */
+.mobile-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background-color: rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-sidebar-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------
+   Slide-in panel — slides from the right
+   -------------------------------------------------------------------- */
+.mobile-sidebar-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    width: 20rem; /* 320px */
+    max-width: 85vw;
+    background-color: var(--color-neutral-100);
+    box-shadow: -8px 0 30px rgb(0 0 0 / 0.15);
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-sidebar-panel.is-open {
+    transform: translateX(0);
+}
+
+.dark .mobile-sidebar-panel {
+    background-color: var(--color-surface);
+}

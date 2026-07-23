@@ -1,0 +1,46 @@
+/* ==========================================================================
+   🔤 UTILITIES: TEXT — Gradients, truncation, wrapping, numeric
+   ========================================================================== */
+
+.text-gradient {
+    background: linear-gradient(
+        135deg,
+        var(--color-brand-500),
+        var(--color-brand-700)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-balance {
+    text-wrap: balance;
+}
+
+.text-pretty {
+    text-wrap: pretty;
+}
+
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.text-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.text-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.text-numeric {
+    font-variant-numeric: tabular-nums;
+}
