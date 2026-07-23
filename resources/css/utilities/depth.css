@@ -1,0 +1,30 @@
+/* ==========================================================================
+   🎨 Border & Depth Utilities
+   Uses theme tokens: --border (border width), --depth (shadow depth)
+   ========================================================================== */
+
+/* Default border width from theme token */
+@utility border-default {
+    border-width: var(--border, 1px);
+    border-style: solid;
+    border-color: var(--color-base-300);
+}
+
+/* Bottom border for 3D button depth effect (like daisyUI style) */
+@utility border-depth {
+    border-bottom-width: calc(var(--border, 1px) + 2px);
+    border-bottom-style: solid;
+}
+
+/* Button/card lift shadow — intensity tied to --depth token */
+@utility depth-shadow {
+    box-shadow: 0 1px 2px rgb(0 0 0 / calc(0.05 + 0.03 * var(--depth, 0))),
+                0 2px 4px rgb(0 0 0 / calc(0.04 + 0.02 * var(--depth, 0)));
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.depth-shadow:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgb(0 0 0 / calc(0.08 + 0.04 * var(--depth, 0))),
+                0 2px 4px rgb(0 0 0 / calc(0.04 + 0.02 * var(--depth, 0)));
+}

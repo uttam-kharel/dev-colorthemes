@@ -8,6 +8,21 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+// Docs
+Route::get('/docs', function () {
+    return view('docs');
+})->name('docs');
+
+// Playground
+Route::get('/playground', function () {
+    return view('playground');
+})->name('playground');
+
+// Theme Builder
+Route::get('/builder', function () {
+    return view('builder');
+})->name('builder');
+
 // Pages
 // Public pages
 Route::controller(PageController::class)->group(function () {
