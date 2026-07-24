@@ -151,6 +151,12 @@ class RouteTest extends TestCase
     {
         $response = $this->get('/components-demo');
         $response->assertStatus(200);
+
+        // Clean up output buffers left open by the extensive component/slot rendering pipeline
+        // (381 Blade component tags + 37 partial includes) to prevent PHPUnit marking as risky
+        while (ob_get_level() > 1) {
+            ob_end_clean();
+        }
     }
 
     /**

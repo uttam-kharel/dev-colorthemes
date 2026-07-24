@@ -72,6 +72,17 @@
                     <a href="#themes-list" class="block rounded-field px-3 py-1 text-xs text-base-content/40 transition-colors hover:text-base-content">Available Themes</a>
                 </div>
                 <a href="#usage" class="block rounded-field px-3 py-1.5 text-base-content/60 transition-colors hover:bg-base-200 hover:text-base-content">💻 Usage in Blade</a>
+                <div class="ml-3 space-y-1">
+                    <a href="#usage-components" class="block rounded-field px-3 py-1 text-xs text-base-content/40 transition-colors hover:text-base-content">Components</a>
+                    <a href="#usage-table" class="block rounded-field px-3 py-1 text-xs text-base-content/40 transition-colors hover:text-base-content">Component List</a>
+                </div>
+                <a href="#charts" class="block rounded-field px-3 py-1.5 text-base-content/60 transition-colors hover:bg-base-200 hover:text-base-content">📊 Charts & Graphs</a>
+                <div class="ml-3 space-y-1">
+                    <a href="#charts-how" class="block rounded-field px-3 py-1 text-xs text-base-content/40 transition-colors hover:text-base-content">How Charts Work</a>
+                    <a href="#charts-types" class="block rounded-field px-3 py-1 text-xs text-base-content/40 transition-colors hover:text-base-content">Chart Types</a>
+                </div>
+                <a href="#custom" class="block rounded-field px-3 py-1.5 text-base-content/60 transition-colors hover:bg-base-200 hover:text-base-content">🔧 Custom Components</a>
+                <a href="#deployment" class="block rounded-field px-3 py-1.5 text-base-content/60 transition-colors hover:bg-base-200 hover:text-base-content">🚢 Deployment</a>
                 <a href="#themes-demo" class="block rounded-field px-3 py-1.5 text-base-content/60 transition-colors hover:bg-base-200 hover:text-base-content">🎪 Live Demo</a>
             </div>
         </nav>
@@ -651,6 +662,160 @@ function setTheme(theme) {
                 <a href="/" class="mt-4 inline-flex items-center gap-2 rounded-field bg-primary px-5 py-2.5 text-sm font-medium text-primary-content transition-all hover:bg-primary/80">
                     Open Theme Demo →
                 </a>
+            </section>
+
+            {{-- ===== COMPONENT USAGE IN BLADE ===== --}}
+            <section id="usage" class="mb-14 scroll-mt-20">
+                <h2 class="text-2xl font-bold">💻 Usage in Blade</h2>
+                <p class="mt-2 text-sm text-base-content/60">Using a component is as simple as calling an <code class="rounded bg-base-200 px-1.5 py-0.5 text-xs font-mono">x-*</code> tag in any Blade view.</p>
+
+                {{-- Component Examples --}}
+                <div class="mt-5 rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <h3 id="usage-components" class="text-sm font-semibold mb-3">Basic Component Examples</h3>
+                    <div class="rounded-lg overflow-hidden border border-base-200">
+                        <div class="flex items-center gap-1.5 bg-base-200 px-4 py-2 border-b border-base-200"><span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/80"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/80"></span></div>
+                        <pre class="p-4 text-xs font-mono text-base-content/70 leading-relaxed bg-base-100"><code>{{ $code_component }}</code></pre>
+                    </div>
+                </div>
+
+                <div class="mt-5 rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <h3 class="text-sm font-semibold mb-3">Full Page Example</h3>
+                    <p class="text-xs text-base-content/60 mb-3">A complete form page using multiple components together:</p>
+                    <div class="rounded-lg overflow-hidden border border-base-200">
+                        <div class="flex items-center gap-1.5 bg-base-200 px-4 py-2 border-b border-base-200"><span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/80"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/80"></span></div>
+                        <pre class="p-4 text-xs font-mono text-base-content/70 leading-relaxed bg-base-100"><code>{{ $code_full_page }}</code></pre>
+                    </div>
+                    <div class="mt-3 rounded-lg border border-primary/20 bg-primary/5 p-3">
+                        <p class="text-xs text-primary">📌 <span class="font-medium">Tip:</span> All components are theme-aware. Switch themes by changing the class on <code class="rounded bg-primary/10 px-1 py-0.5 text-[10px]">&lt;html&gt;</code> and every component adapts instantly.</p>
+                    </div>
+                </div>
+
+                {{-- Complete Page Example --}}
+                <div class="mt-5 rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <h3 id="usage-table" class="text-sm font-semibold mb-3">Available Blade Components</h3>
+                    <div class="overflow-x-auto rounded-lg border border-base-200">
+                        <table class="w-full text-xs">
+                            <thead><tr class="bg-base-200 text-left text-base-content/50"><th class="px-4 py-2.5 font-medium">Component</th><th class="px-4 py-2.5 font-medium">Tag</th><th class="px-4 py-2.5 font-medium hidden sm:table-cell">Key Props</th><th class="px-4 py-2.5 font-medium hidden sm:table-cell">Interactive?</th></tr></thead>
+                            <tbody class="text-base-content/70">
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Button</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-button</code></td><td class="px-4 py-2 hidden sm:table-cell">variant, size, loading, disabled</td><td class="px-4 py-2 hidden sm:table-cell">✅ Click</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Card</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-card</code></td><td class="px-4 py-2 hidden sm:table-cell">title, image, badge, shadow</td><td class="px-4 py-2 hidden sm:table-cell">✅ Hover</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Alert</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-alert</code></td><td class="px-4 py-2 hidden sm:table-cell">type, dismissible, title, icon</td><td class="px-4 py-2 hidden sm:table-cell">✅ Dismiss</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Modal</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-modal</code></td><td class="px-4 py-2 hidden sm:table-cell">size, title, closeable, footer</td><td class="px-4 py-2 hidden sm:table-cell">✅ Open/Close</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Tabs</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-tabs</code></td><td class="px-4 py-2 hidden sm:table-cell">tabs array, active, variant</td><td class="px-4 py-2 hidden sm:table-cell">✅ Switch</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Accordion</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-accordion</code></td><td class="px-4 py-2 hidden sm:table-cell">items, multiple, bordered</td><td class="px-4 py-2 hidden sm:table-cell">✅ Toggle</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Input</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-input</code></td><td class="px-4 py-2 hidden sm:table-cell">type, name, label, error, icon</td><td class="px-4 py-2 hidden sm:table-cell">✅ Typing</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Select</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-select</code></td><td class="px-4 py-2 hidden sm:table-cell">name, label, options, placeholder</td><td class="px-4 py-2 hidden sm:table-cell">✅ Select</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Badge</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-badge</code></td><td class="px-4 py-2 hidden sm:table-cell">color, variant, size, dot</td><td class="px-4 py-2 hidden sm:table-cell">❌ Static</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Dropdown</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-dropdown</code></td><td class="px-4 py-2 hidden sm:table-cell">label, items, align</td><td class="px-4 py-2 hidden sm:table-cell">✅ Open/Close</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Line Chart</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-line-chart</code></td><td class="px-4 py-2 hidden sm:table-cell">labels, datasets, smooth, fill</td><td class="px-4 py-2 hidden sm:table-cell">✅ Animated</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Bar Chart</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-bar-chart</code></td><td class="px-4 py-2 hidden sm:table-cell">labels, datasets, horizontal, stacked</td><td class="px-4 py-2 hidden sm:table-cell">✅ Animated</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Pie Chart</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-pie-chart</code></td><td class="px-4 py-2 hidden sm:table-cell">labels, data, colors, doughnut</td><td class="px-4 py-2 hidden sm:table-cell">✅ Animated</td></tr>
+                                <tr class="border-t border-base-200"><td class="px-4 py-2">Radar Chart</td><td class="px-4 py-2"><code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-radar-chart</code></td><td class="px-4 py-2 hidden sm:table-cell">labels, datasets, showLegend</td><td class="px-4 py-2 hidden sm:table-cell">✅ Animated</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-3 rounded-lg border border-accent/20 bg-accent/5 p-3">
+                        <p class="text-xs text-accent">📘 <span class="font-medium">Full interactive demo:</span> Visit the <a href="/components-demo" class="underline">Component Atlas</a> to see every component with live previews and copyable code.</p>
+                    </div>
+                </div>
+            </section>
+
+            {{-- ===== CHARTS & GRAPHS ===== --}}
+            <section id="charts" class="mb-14 scroll-mt-20">
+                <h2 class="text-2xl font-bold">📊 Charts & Graphs</h2>
+                <p class="mt-2 text-sm text-base-content/60">Chart.js integration via Blade components — zero JavaScript needed on your part.</p>
+
+                <div class="mt-5 rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <h3 id="charts-how" class="text-sm font-semibold mb-3">How Chart Components Work</h3>
+                    <p class="text-xs text-base-content/60 mb-3">Each chart component accepts data via props and renders a canvas element. Chart.js is initialized automatically via inline scripts.</p>
+                    <div class="rounded-lg overflow-hidden border border-base-200">
+                        <div class="flex items-center gap-1.5 bg-base-200 px-4 py-2 border-b border-base-200"><span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/80"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/80"></span></div>
+                        <pre class="p-4 text-xs font-mono text-base-content/70 leading-relaxed bg-base-100"><code>{{ $code_chart }}</code></pre>
+                    </div>
+                    <div class="mt-3 rounded-lg border border-primary/20 bg-primary/5 p-3">
+                        <p class="text-xs text-primary">💡 <span class="font-medium">Tip:</span> Pass labels and datasets as JSON strings via <code class="rounded bg-primary/10 px-1 py-0.5 text-[10px]">:labels</code> and <code class="rounded bg-primary/10 px-1 py-0.5 text-[10px]">:datasets</code> props. Each dataset needs a label, data array, and optional color.</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <h3 class="text-sm font-semibold mb-3">Chart.js Initialization</h3>
+                    <p class="text-xs text-base-content/60 mb-3">Register Chart.js in your <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">app.js</code>:</p>
+                    <div class="rounded-lg overflow-hidden border border-base-200">
+                        <div class="flex items-center gap-1.5 bg-base-200 px-4 py-2 border-b border-base-200"><span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/80"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/80"></span></div>
+                        <pre class="p-4 text-xs font-mono text-base-content/70 leading-relaxed bg-base-100"><code>{{ $code_chartjs }}</code></pre>
+                    </div>
+                </div>
+
+                <div class="mt-5 rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <h3 id="charts-types" class="text-sm font-semibold mb-3">Available Chart Types</h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div class="rounded-lg border border-base-200 p-4">
+                            <span class="text-lg mb-2 block">📈</span>
+                            <h4 class="text-xs font-semibold">Line Chart <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-line-chart</code></h4>
+                            <p class="mt-1 text-[10px] text-base-content/50">Trend lines, multiple datasets, smooth curves, fill area. Props: <code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">smooth</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">fill</code>.</p>
+                        </div>
+                        <div class="rounded-lg border border-base-200 p-4">
+                            <span class="text-lg mb-2 block">📊</span>
+                            <h4 class="text-xs font-semibold">Bar Chart <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-bar-chart</code></h4>
+                            <p class="mt-1 text-[10px] text-base-content/50">Vertical/horizontal bars, stacked groups. Props: <code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">horizontal</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">stacked</code>.</p>
+                        </div>
+                        <div class="rounded-lg border border-base-200 p-4">
+                            <span class="text-lg mb-2 block">🥧</span>
+                            <h4 class="text-xs font-semibold">Pie / Doughnut <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-pie-chart</code></h4>
+                            <p class="mt-1 text-[10px] text-base-content/50">Proportional data with percentage labels. Props: <code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">doughnut</code>.</p>
+                        </div>
+                        <div class="rounded-lg border border-base-200 p-4">
+                            <span class="text-lg mb-2 block">🕸️</span>
+                            <h4 class="text-xs font-semibold">Radar Chart <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">x-radar-chart</code></h4>
+                            <p class="mt-1 text-[10px] text-base-content/50">Multi-axis comparison, ideal for satisfaction scores.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <h3 class="text-sm font-semibold mb-3">Live Dashboard</h3>
+                    <p class="text-xs text-base-content/60 mb-3">The admin dashboard at <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">/admin</code> showcases all chart types:</p>
+                    <div class="grid gap-3 sm:grid-cols-4 text-xs text-center">
+                        <a href="/admin" class="rounded-field bg-primary/10 p-3 text-primary hover:bg-primary/20 transition-colors">📈 Revenue</a>
+                        <a href="/admin" class="rounded-field bg-info/10 p-3 text-info hover:bg-info/20 transition-colors">👥 Patients</a>
+                        <a href="/admin" class="rounded-field bg-success/10 p-3 text-success hover:bg-success/20 transition-colors">🏥 Departments</a>
+                        <a href="/admin" class="rounded-field bg-warning/10 p-3 text-warning hover:bg-warning/20 transition-colors">⭐ Satisfaction</a>
+                    </div>
+                </div>
+            </section>
+
+            {{-- ===== CUSTOM COMPONENTS ===== --}}
+            <section id="custom" class="mb-14 scroll-mt-20">
+                <h2 class="text-2xl font-bold">🔧 Custom Components</h2>
+                <p class="mt-2 text-sm text-base-content/60">Create your own reusable Blade components using this template.</p>
+
+                <div class="mt-5 rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <h3 class="text-sm font-semibold mb-3">Component Template</h3>
+                    <p class="text-xs text-base-content/60 mb-3">Create <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">resources/views/components/my-button.blade.php</code>:</p>
+                    <div class="rounded-lg overflow-hidden border border-base-200">
+                        <div class="flex items-center gap-1.5 bg-base-200 px-4 py-2 border-b border-base-200"><span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/80"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/80"></span></div>
+                        <pre class="p-4 text-xs font-mono text-base-content/70 leading-relaxed bg-base-100"><code>{{ $code_custom }}</code></pre>
+                    </div>
+                    <div class="mt-3 rounded-lg border border-accent/20 bg-accent/5 p-3">
+                        <p class="text-xs text-accent">💡 <span class="font-medium">Key principles:</span> Use <code class="rounded bg-accent/10 px-1 py-0.5 text-[10px]">@@props</code> for defaults, <code class="rounded bg-accent/10 px-1 py-0.5 text-[10px]">$attributes->merge()</code> for class merging, <code class="rounded bg-accent/10 px-1 py-0.5 text-[10px]">@{{ $slot }}</code> for content, and theme variables (<code class="rounded bg-accent/10 px-1 py-0.5 text-[10px]">var(--color-primary)</code>) for theming.</p>
+                    </div>
+                </div>
+            </section>
+
+            {{-- ===== DEPLOYMENT ===== --}}
+            <section id="deployment" class="mb-14 scroll-mt-20">
+                <h2 class="text-2xl font-bold">🚢 Deployment</h2>
+                <p class="mt-2 text-sm text-base-content/60">Production-ready checklist for deploying your app.</p>
+
+                <div class="mt-5 rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-field bg-success/10 text-[10px] font-bold text-success">1</span><div><p class="text-xs font-medium">Build frontend assets</p><p class="text-[10px] text-base-content/50"><code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">npm run build</code> — compiles CSS and JS with Vite</p></div></div>
+                        <div class="flex items-start gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-field bg-success/10 text-[10px] font-bold text-success">2</span><div><p class="text-xs font-medium">Cache routes</p><p class="text-[10px] text-base-content/50"><code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">php artisan route:cache</code></p></div></div>
+                        <div class="flex items-start gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-field bg-success/10 text-[10px] font-bold text-success">3</span><div><p class="text-xs font-medium">Cache config & views</p><p class="text-[10px] text-base-content/50"><code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">php artisan config:cache</code> and <code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">php artisan view:cache</code></p></div></div>
+                        <div class="flex items-start gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-field bg-success/10 text-[10px] font-bold text-success">4</span><div><p class="text-xs font-medium">Set environment</p><p class="text-[10px] text-base-content/50">Set <code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">APP_ENV=production</code> and <code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">APP_DEBUG=false</code> in .env</p></div></div>
+                        <div class="flex items-start gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-field bg-success/10 text-[10px] font-bold text-success">5</span><div><p class="text-xs font-medium">Run deployment commands</p><p class="text-[10px] text-base-content/50"><code class="rounded bg-base-200 px-1 py-0.5 text-[9px]">php artisan test</code> — verify all routes return 200</p><pre class="mt-2 p-2 rounded-lg bg-base-200/50 text-[10px] font-mono">{{ $code_deploy }}</pre></div></div>
+                    </div>
+                </div>
             </section>
 
             {{-- Footer --}}

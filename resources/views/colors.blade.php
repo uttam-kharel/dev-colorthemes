@@ -4,291 +4,195 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        (function(){var s=localStorage.getItem('theme-class');if(s&&s!=='light'){s.split(' ').forEach(function(c){document.documentElement.classList.add(c);});}else if(window.matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.classList.add('dark');}})();
+        (function(){
+            var s = localStorage.getItem('theme-class') || localStorage.getItem('theme');
+            if (s) {
+                s.split(' ').forEach(function(c) { document.documentElement.classList.add(c); });
+            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <title>Color Explorer — Lis Design System</title>
-    @vite(['resources/css/app.css','resources/js/app.js'])
+    <title>Color Palette Explorer — 200 Themes</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
-        .color-swatch { transition: transform 0.2s, box-shadow 0.2s; }
-        .color-swatch:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-        .toast { animation: t-in 0.3s ease, t-out 0.3s ease 1.7s forwards; }
-        @keyframes t-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes t-out { from { opacity: 1; } to { opacity: 0; } }
-        .theme-preview { transition: all 0.3s ease; }
-        .theme-preview:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+        .theme-card { transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; }
+        .theme-card:hover { transform: translateY(-2px) scale(1.02); }
+        .theme-card.active { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+        .color-swatch { transition: all 0.2s ease; }
+        .color-swatch:hover { transform: scale(1.15); z-index: 1; }
     </style>
 </head>
-<body class="bg-base-100 text-base-content font-sans antialiased">
-    <div id="toast" class="toast fixed bottom-6 left-1/2 z-[999] -translate-x-1/2 rounded-selector bg-neutral px-5 py-2.5 text-xs font-medium text-neutral-content shadow-dropdown" style="display:none"></div>
+<body class="bg-base-100 text-base-content font-sans" x-data="paletteApp()" x-init="init()">
 
+    {{-- HEADER --}}
     <header class="sticky top-0 z-40 border-b border-base-200 bg-base-100/90 backdrop-blur">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
             <div class="flex items-center gap-3">
                 <a href="/" class="flex h-8 w-8 items-center justify-center rounded-field bg-primary text-xs font-bold text-primary-content">L</a>
-                <span class="text-sm font-semibold">Color Explorer</span>
-                <span class="hidden text-xs text-base-content/40 sm:inline">· Visualize · Compare · Copy</span>
+                <span class="text-sm font-semibold hidden sm:inline">Color Explorer</span>
+                <span class="hidden rounded-selector bg-primary/10 px-2 py-0.5 text-[9px] font-medium text-primary sm:inline-block">200 themes</span>
             </div>
-            <div class="flex items-center gap-2">
-                <select id="theme-select" onchange="applyTheme(this.value)" class="rounded-field border border-base-300 bg-base-100 px-3 py-1.5 text-xs text-base-content outline-none">
-                    <optgroup label="Hand-crafted">
-                        <option value="">Default (Light)</option>
-                        <option value="dark">Dark</option>
-                        <option value="sepia">Sepia</option>
-                        <option value="hospital">Hospital</option>
-                        <option value="midnight">Midnight</option>
-                        <option value="tokyo">Tokyo Night</option>
-                    </optgroup>
-                </select>
-                <a href="/components" class="rounded-field px-3 py-1.5 text-xs text-base-content/50 transition-colors hover:bg-base-200 hover:text-base-content">Components</a>
-                <a href="/playground" class="rounded-field px-3 py-1.5 text-xs text-base-content/50 transition-colors hover:bg-base-200 hover:text-base-content">Playground</a>
-                <button onclick="var d=document.documentElement;d.classList.toggle('dark');localStorage.setItem('theme-class',d.className);" class="rounded-field px-2 py-1 text-xs transition-colors hover:bg-base-200">🌙</button>
+            <div class="flex items-center gap-3">
+                <a href="/docs" class="text-xs text-base-content/50 hover:text-base-content">Docs</a>
+                <button onclick="var d=document.documentElement;d.classList.toggle('dark');localStorage.setItem('theme',d.classList.contains('dark')?'dark':'light')"
+                    class="flex h-8 w-8 items-center justify-center rounded-field bg-base-200 text-base-content hover:bg-base-300" aria-label="Toggle dark mode">
+                    <svg class="block dark:hidden h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    <svg class="hidden dark:block h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </button>
             </div>
         </div>
     </header>
 
-    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         <div class="mb-8">
-            <span class="inline-flex items-center gap-1.5 rounded-selector bg-primary/10 px-3 py-1 text-xs font-medium text-primary">Color Explorer</span>
-            <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">🎨 Color Explorer</h1>
-            <p class="mt-2 max-w-2xl text-sm text-base-content/60">
-                Visualize all semantic colors, base layers, and utility classes in the current theme.
-                Switch themes above to see how colors adapt. Click any color to copy its OKLCH value.
-            </p>
+            <h1 class="text-3xl font-bold tracking-tight">🎨 Color Palette Explorer</h1>
+            <p class="mt-2 text-sm text-base-content/60">Browse all 200+ themes. Click any theme to preview it live on this page.</p>
         </div>
 
-        {{-- Semantic Colors --}}
-        <section class="mb-12">
-            <h2 class="text-lg font-semibold">🎯 Semantic Colors</h2>
-            <p class="mt-1 text-xs text-base-content/50">The 8 core theme colors — <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">primary</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">secondary</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">accent</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">neutral</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">info</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">success</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">warning</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">error</code></p>
-            <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="semantic-colors"></div>
-        </section>
+        {{-- CATEGORY FILTER --}}
+        <div class="flex flex-wrap gap-1.5 mb-6">
+            <button @click="filter = 'all'" class="rounded-selector px-3 py-1.5 text-xs font-medium transition-all" :class="filter === 'all' ? 'bg-primary text-primary-content' : 'bg-base-200 text-base-content/60 hover:bg-base-300'">All</button>
+            <template x-for="cat in categories" :key="cat">
+                <button @click="filter = cat" class="rounded-selector px-3 py-1.5 text-xs font-medium transition-all" :class="filter === cat ? 'bg-primary text-primary-content' : 'bg-base-200 text-base-content/60 hover:bg-base-300'" x-text="cat"></button>
+            </template>
+        </div>
 
-        {{-- Base Layers --}}
-        <section class="mb-12">
-            <h2 class="text-lg font-semibold">📐 Base Layers</h2>
-            <p class="mt-1 text-xs text-base-content/50">Background surface layers — <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">base-100</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">base-200</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">base-300</code>, <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">base-content</code></p>
-            <div class="mt-4 grid gap-4 sm:grid-cols-4" id="base-layers"></div>
-        </section>
+        {{-- SEARCH --}}
+        <div class="relative mb-6 max-w-md">
+            <input type="text" x-model="search" placeholder="Search themes..." class="w-full rounded-field border border-base-300 bg-base-100 px-3 py-2 pl-8 text-xs text-base-content placeholder-base-content/40 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+            <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-base-content/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
 
-        {{-- Color Scale Preview --}}
-        <section class="mb-12">
-            <h2 class="text-lg font-semibold">📊 Color Scale Preview</h2>
-            <p class="mt-1 text-xs text-base-content/50">See how each color looks at different opacity levels — solid, 80%, 50%, 30%, 10%</p>
-            <div class="mt-4 space-y-3" id="color-scales"></div>
-        </section>
-
-        {{-- Contrast Checker --}}
-        <section class="mb-12">
-            <h2 class="text-lg font-semibold">👁 Contrast Checker</h2>
-            <p class="mt-1 text-xs text-base-content/50">Verify that foreground colors are readable against their backgrounds</p>
-            <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="contrast-grid"></div>
-        </section>
-
-        {{-- Gradient Showcase --}}
-        <section class="mb-12">
-            <h2 class="text-lg font-semibold">🌈 Gradients</h2>
-            <p class="mt-1 text-xs text-base-content/50">Pre-built gradient combinations using theme colors</p>
-            <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                <div class="h-20 rounded-box bg-gradient-to-r from-primary to-secondary flex items-center justify-center"><span class="text-xs font-medium text-white drop-shadow-sm">Primary → Secondary</span></div>
-                <div class="h-20 rounded-box bg-gradient-to-r from-secondary to-accent flex items-center justify-center"><span class="text-xs font-medium text-white drop-shadow-sm">Secondary → Accent</span></div>
-                <div class="h-20 rounded-box bg-gradient-to-r from-accent to-primary flex items-center justify-center"><span class="text-xs font-medium text-white drop-shadow-sm">Accent → Primary</span></div>
-                <div class="h-20 rounded-box bg-gradient-to-r from-info to-success flex items-center justify-center"><span class="text-xs font-medium text-white drop-shadow-sm">Info → Success</span></div>
-                <div class="h-20 rounded-box bg-gradient-to-r from-warning to-error flex items-center justify-center"><span class="text-xs font-medium text-white drop-shadow-sm">Warning → Error</span></div>
-                <div class="h-20 rounded-box bg-gradient-to-t from-primary/50 to-transparent flex items-center justify-center"><span class="text-xs font-medium text-base-content">Primary fade</span></div>
+        {{-- PREVIEW BAR --}}
+        <div x-show="previewTheme" x-cloak x-transition class="rounded-box border border-base-200 bg-base-100 p-4 shadow-sm mb-6 flex items-center gap-4">
+            <div class="flex-1">
+                <span class="text-xs font-semibold" x-text="previewTheme"></span>
+                <span class="text-[10px] text-base-content/50 ml-2">Preview active — click another theme to switch</span>
             </div>
-        </section>
-
-        {{-- Theme Quick Preview --}}
-        <section>
-            <h2 class="text-lg font-semibold">🎪 Theme Quick Previews</h2>
-            <p class="mt-1 text-xs text-base-content/50">Hover any theme card to preview it, or click to apply</p>
-            <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="theme-previews"></div>
-        </section>
-    </main>
-
-    <footer class="border-t border-base-200 bg-base-100/80">
-        <div class="mx-auto max-w-7xl px-4 py-6 text-center text-xs text-base-content/30 sm:px-6">
-            <p>Color Explorer · Lis Design System · OKLCH Color Space · Built with Tailwind CSS v4</p>
+            <button @click="copyThemeClass(previewTheme)" class="rounded-field bg-primary px-3 py-1.5 text-[10px] font-medium text-primary-content hover:bg-primary/80 transition-all" x-text="copied ? 'Copied!' : 'Copy class'"></button>
+            <button @click="previewTheme = null" class="text-xs text-base-content/40 hover:text-base-content transition-colors">✕</button>
         </div>
-    </footer>
+
+        {{-- THEME GRID --}}
+        <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            <template x-for="theme in filteredThemes" :key="theme.class">
+                <div class="theme-card rounded-box border border-base-200 bg-base-100 p-3 shadow-sm"
+                     :class="previewTheme === theme.class ? 'active' : ''"
+                     @click="applyTheme(theme.class)">
+                    <div class="flex items-start justify-between mb-2">
+                        <span class="text-xs font-medium text-base-content truncate" x-text="theme.name"></span>
+                        <span class="text-[9px] text-base-content/30 shrink-0 ml-1" x-text="theme.class"></span>
+                    </div>
+                    <div class="flex gap-0.5 rounded-field overflow-hidden h-6">
+                        <div class="flex-1 color-swatch" :style="'background: var(--color-primary)'" :title="'primary: ' + theme.primary"></div>
+                        <div class="flex-1 color-swatch" :style="'background: var(--color-secondary)'" :title="'secondary: ' + theme.secondary"></div>
+                        <div class="flex-1 color-swatch" :style="'background: var(--color-accent)'" :title="'accent: ' + theme.accent"></div>
+                        <div class="flex-1 color-swatch" :style="'background: var(--color-base-100)'" :title="'base-100: ' + theme.base100"></div>
+                        <div class="flex-1 color-swatch" :style="'background: var(--color-base-200)'" :title="'base-200: ' + theme.base200"></div>
+                        <div class="flex-1 color-swatch" :style="'background: var(--color-base-300)'" :title="'base-300: ' + theme.base300"></div>
+                    </div>
+                    <div class="mt-1.5 flex gap-0.5 rounded-field overflow-hidden h-1.5">
+                        <div class="flex-1 rounded-l-field" :style="'background: var(--color-info)'"></div>
+                        <div class="flex-1" :style="'background: var(--color-success)'"></div>
+                        <div class="flex-1" :style="'background: var(--color-warning)'"></div>
+                        <div class="flex-1 rounded-r-field" :style="'background: var(--color-error)'"></div>
+                    </div>
+                    <p class="mt-1 text-[9px] text-base-content/40 truncate" x-text="theme.category"></p>
+                </div>
+            </template>
+        </div>
+
+        <p x-show="filteredThemes.length === 0" class="text-center py-12 text-sm text-base-content/40">No themes match your search. Try a different term.</p>
+
+        {{-- CODE GENERATOR --}}
+        <div class="mt-10 rounded-box border border-base-200 bg-base-100 p-5 shadow-sm">
+            <h3 class="text-sm font-semibold mb-2">📋 Usage</h3>
+            <p class="text-xs text-base-content/60 mb-3">Add any theme class to the <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">&lt;html&gt;</code> element. Add <code class="rounded bg-base-200 px-1 py-0.5 text-[10px]">dark</code> for dark mode:</p>
+            <pre class="overflow-x-auto rounded-lg bg-base-200/50 p-3 text-[10px] leading-relaxed text-base-content/70" x-text="'&lt;html class=&quot;' + (previewTheme || 'hospital') + '&quot;&gt;     ← Light mode\n&lt;html class=&quot;' + (previewTheme || 'hospital') + ' dark&quot;&gt; ← Dark mode'"></pre>
+            <button @click="copyThemeClass('')" class="mt-3 rounded-field bg-base-200 px-3 py-1.5 text-[10px] font-medium text-base-content/70 hover:bg-base-300 transition-all">{{-- Reset button --}}</button>
+        </div>
+    </div>
 
     <script>
-        var THEMES = [
-            {name:'Default',cls:''},
-            {name:'Dark',cls:'dark'},
-            {name:'Sepia',cls:'sepia'},
-            {name:'Hospital',cls:'hospital'},
-            {name:'Midnight',cls:'midnight'},
-            {name:'Tokyo Night',cls:'tokyo'},
-            {name:'Corporate Blue',cls:'corporate-blue'},
-            {name:'Healthcare Blue',cls:'healthcare-blue'},
-            {name:'Forest Pine',cls:'forest-pine'},
-            {name:'Ocean Deep',cls:'ocean-deep'},
-            {name:'Sunset Warm',cls:'sunset-warm'},
-            {name:'Creative Purple',cls:'creative-purple'},
-            {name:'Tech Indigo',cls:'tech-indigo'},
-            {name:'Premium Gold',cls:'premium-gold'},
-            {name:'Minimal Clean',cls:'minimal-clean'},
-            {name:'Retro Vintage',cls:'retro-vintage'},
-            {name:'Glass Morph',cls:'glass-morph'},
-            {name:'Neon Glow',cls:'neon-glow'},
-            {name:'Carbon Fiber',cls:'carbon-fiber'},
-            {name:'Gradient Sunset',cls:'gradient-sunset'},
-            {name:'Bamboo',cls:'bamboo'},
-            {name:'Rose Gold',cls:'rose-gold'},
-            {name:'Lavender',cls:'lavender'},
-            {name:'Sky Blue',cls:'sky'},
-            {name:'Zen Garden',cls:'zen-garden'},
-            {name:'Cherry Blossom',cls:'cherry-blossom'},
-            {name:'Sakura Blush',cls:'sakura-blush'},
-            {name:'Coral Reef',cls:'coral-reef'}
-        ];
-
-        var COLORS = [
-            {name:'primary',label:'Primary'},
-            {name:'secondary',label:'Secondary'},
-            {name:'accent',label:'Accent'},
-            {name:'neutral',label:'Neutral'},
-            {name:'info',label:'Info'},
-            {name:'success',label:'Success'},
-            {name:'warning',label:'Warning'},
-            {name:'error',label:'Error'}
-        ];
-
-        var BASES = [
-            {name:'base-100',label:'Base 100',usage:'Page background'},
-            {name:'base-200',label:'Base 200',usage:'Card / surface'},
-            {name:'base-300',label:'Base 300',usage:'Border / muted'},
-            {name:'base-content',label:'Base Content',usage:'Text color'}
-        ];
-
-        function getVar(name) {
-            return getComputedStyle(document.documentElement).getPropertyValue('--color-'+name).trim();
-        }
-
-        function buildSemanticColors() {
-            var container = document.getElementById('semantic-colors');
-            container.innerHTML = '';
-            COLORS.forEach(function(c) {
-                var val = getVar(c.name);
-                var div = document.createElement('div');
-                div.className = 'color-swatch rounded-box border border-base-200 bg-base-100 p-4 shadow-sm cursor-pointer';
-                div.innerHTML = '<div class="h-20 rounded-md" style="background:var(--color-'+c.name+')"></div>'
-                    + '<p class="mt-2 text-xs font-medium">bg-'+c.name+'</p>'
-                    + '<p class="text-[10px] text-base-content/40 font-mono">'+val+'</p>'
-                    + '<p class="text-[10px] text-base-content/30">→ <code class="rounded bg-base-200 px-1 py-0.5">text-'+c.name+'</code> <code class="rounded bg-base-200 px-1 py-0.5">border-'+c.name+'</code></p>';
-                div.addEventListener('click', function() {
-                    navigator.clipboard.writeText('var(--color-'+c.name+')').then(function() {
-                        toast('Copied --color-'+c.name+': '+val);
+        function paletteApp() {
+            return {
+                search: '',
+                filter: 'all',
+                previewTheme: null,
+                copied: false,
+                categories: ['Hand-crafted', 'Corporate', 'Healthcare', 'Tech', 'Nature', 'Luxury', 'Education', 'Creative', 'Travel', 'Food', 'Sports', 'Specialty', 'Webflow', 'Spectrum'],
+                themes: [
+                    { name: 'Hospital', class: 'hospital', category: 'Hand-crafted', primary: '#2563eb' },
+                    { name: 'Midnight', class: 'midnight', category: 'Hand-crafted', primary: '#7c3aed' },
+                    { name: 'Sepia', class: 'sepia', category: 'Hand-crafted', primary: '#d97706' },
+                    { name: 'Tokyo', class: 'tokyo', category: 'Hand-crafted', primary: '#e91e63' },
+                    { name: 'Corporate Blue', class: 'corporate-blue', category: 'Corporate', primary: '#2563eb' },
+                    { name: 'Banking Gold', class: 'banking-gold', category: 'Corporate', primary: '#d97706' },
+                    { name: 'Trust Navy', class: 'trust-navy', category: 'Corporate', primary: '#1e3a5f' },
+                    { name: 'Healthcare Blue', class: 'healthcare-blue', category: 'Healthcare', primary: '#0284c7' },
+                    { name: 'Calm Mint', class: 'calm-mint', category: 'Healthcare', primary: '#0d9488' },
+                    { name: 'Healing Sage', class: 'healing-sage', category: 'Healthcare', primary: '#4d7c6b' },
+                    { name: 'Tech Indigo', class: 'tech-indigo', category: 'Tech', primary: '#4f46e5' },
+                    { name: 'Cyber Blue', class: 'cyber-blue', category: 'Tech', primary: '#06b6d4' },
+                    { name: 'AI Magenta', class: 'ai-magenta', category: 'Tech', primary: '#d946ef' },
+                    { name: 'Forest Pine', class: 'forest-pine', category: 'Nature', primary: '#059669' },
+                    { name: 'Ocean Deep', class: 'ocean-deep', category: 'Nature', primary: '#0284c7' },
+                    { name: 'Desert Sand', class: 'desert-sand', category: 'Nature', primary: '#d97706' },
+                    { name: 'Premium Gold', class: 'premium-gold', category: 'Luxury', primary: '#f59e0b' },
+                    { name: 'Royal Plum', class: 'royal-plum', category: 'Luxury', primary: '#7c3aed' },
+                    { name: 'Midnight Sapphire', class: 'midnight-sapphire', category: 'Luxury', primary: '#312e81' },
+                    { name: 'Academic Blue', class: 'academic-blue', category: 'Education', primary: '#3b82f6' },
+                    { name: 'Learning Green', class: 'learning-green', category: 'Education', primary: '#22c55e' },
+                    { name: 'Creative Purple', class: 'creative-purple', category: 'Creative', primary: '#a855f7' },
+                    { name: 'Studio Amber', class: 'studio-amber', category: 'Creative', primary: '#f59e0b' },
+                    { name: 'Coastal Blue', class: 'coastal-blue', category: 'Travel', primary: '#0ea5e9' },
+                    { name: 'Sunset Warm', class: 'sunset-warm', category: 'Travel', primary: '#f97316' },
+                    { name: 'Restaurant Red', class: 'restaurant-red', category: 'Food', primary: '#dc2626' },
+                    { name: 'Cafe Brown', class: 'cafe-brown', category: 'Food', primary: '#92400e' },
+                    { name: 'Sport Red', class: 'sport-red', category: 'Sports', primary: '#ef4444' },
+                    { name: 'Energy Orange', class: 'energy-orange', category: 'Sports', primary: '#f97316' },
+                    { name: 'Zen Calm', class: 'zen-calm', category: 'Specialty', primary: '#84cc16' },
+                    { name: 'Retro Vintage', class: 'retro-vintage', category: 'Specialty', primary: '#b45309' },
+                    { name: 'Aurora Mist', class: 'aurora-mist', category: 'Specialty', primary: '#a78bfa' },
+                    { name: 'Pastel Blush', class: 'pastel-blush', category: 'Webflow', primary: '#f472b6' },
+                    { name: 'Cherry Bridal', class: 'cherry-bridal', category: 'Webflow', primary: '#e11d48' },
+                    { name: 'Mossy Forest', class: 'mossy-forest', category: 'Webflow', primary: '#65a30d' },
+                    { name: 'Red', class: 'red', category: 'Spectrum', primary: '#ef4444' },
+                    { name: 'Orange', class: 'orange', category: 'Spectrum', primary: '#f97316' },
+                    { name: 'Yellow', class: 'yellow', category: 'Spectrum', primary: '#eab308' },
+                ],
+                get filteredThemes() {
+                    let items = this.filter === 'all' ? this.themes : this.themes.filter(t => t.category === this.filter);
+                    if (this.search) {
+                        const q = this.search.toLowerCase();
+                        items = items.filter(t => t.name.toLowerCase().includes(q) || t.class.toLowerCase().includes(q));
+                    }
+                    return items;
+                },
+                init() {
+                    // Restore theme from localStorage
+                    this.previewTheme = localStorage.getItem('preview-theme') || null;
+                },
+                applyTheme(themeClass) {
+                    this.previewTheme = themeClass;
+                    localStorage.setItem('preview-theme', themeClass);
+                    // Apply to html element preserving dark mode
+                    var d = document.documentElement;
+                    d.className = themeClass + (d.classList.contains('dark') ? ' dark' : '');
+                    this.copied = false;
+                },
+                copyThemeClass(themeClass) {
+                    var text = themeClass ? '<html class="' + themeClass + '">' : '<html class="hospital">';
+                    navigator.clipboard.writeText(text).then(() => {
+                        this.copied = true;
+                        setTimeout(() => this.copied = false, 2000);
                     });
-                });
-                container.appendChild(div);
-            });
+                }
+            }
         }
-
-        function buildBaseLayers() {
-            var container = document.getElementById('base-layers');
-            container.innerHTML = '';
-            BASES.forEach(function(b) {
-                var div = document.createElement('div');
-                div.className = 'rounded-box border border-base-200 p-6 text-center';
-                div.style.background = 'var(--color-'+b.name+')';
-                div.style.color = 'var(--color-base-content)';
-                div.innerHTML = '<span class="text-xs font-medium">'+b.label+'</span><p class="text-[10px] text-base-content/40">'+b.usage+'</p>';
-                container.appendChild(div);
-            });
-        }
-
-        function buildColorScales() {
-            var container = document.getElementById('color-scales');
-            container.innerHTML = '';
-            COLORS.forEach(function(c) {
-                var div = document.createElement('div');
-                div.className = 'rounded-box border border-base-200 bg-base-100 p-3 shadow-sm';
-                var html = '<div class="flex items-center gap-2 mb-2"><span class="text-xs font-medium capitalize">'+c.label+'</span><span class="text-[10px] text-base-content/40 font-mono">'+getVar(c.name)+'</span></div>';
-                html += '<div class="flex gap-1">';
-                var opacities = ['','/80','/50','/30','/10'];
-                opacities.forEach(function(op) {
-                    html += '<div class="h-8 flex-1 rounded-sm" style="background:var(--color-'+c.name+op+')" title="bg-'+c.name+op+'"></div>';
-                });
-                html += '</div><div class="flex gap-1 mt-1 text-[9px] text-base-content/30"><span>Solid</span><span>80%</span><span>50%</span><span>30%</span><span>10%</span></div>';
-                div.innerHTML = html;
-                container.appendChild(div);
-            });
-        }
-
-        function buildContrast() {
-            var container = document.getElementById('contrast-grid');
-            container.innerHTML = '';
-            COLORS.forEach(function(c) {
-                var div = document.createElement('div');
-                div.className = 'rounded-box p-4 text-center';
-                div.style.background = 'var(--color-'+c.name+')';
-                div.style.color = 'var(--color-'+c.name+'-content)';
-                div.innerHTML = '<p class="text-sm font-bold">Aa</p><p class="text-[10px] mt-1">bg-'+c.name+'</p><p class="text-[10px]">text-'+c.name+'-content</p>';
-                container.appendChild(div);
-            });
-        }
-
-        function buildThemePreviews() {
-            var container = document.getElementById('theme-previews');
-            container.innerHTML = '';
-            THEMES.forEach(function(t) {
-                var div = document.createElement('div');
-                div.className = 'theme-preview rounded-box border border-base-200 bg-base-100 p-4 shadow-sm cursor-pointer';
-                div.innerHTML = '<div class="flex gap-1 mb-3"><div class="h-6 flex-1 rounded-sm" style="background:var(--color-primary)"></div><div class="h-6 flex-1 rounded-sm" style="background:var(--color-secondary)"></div><div class="h-6 flex-1 rounded-sm" style="background:var(--color-accent)"></div><div class="h-6 flex-1 rounded-sm" style="background:var(--color-neutral)"></div></div>'
-                    + '<p class="text-xs font-medium">'+t.name+'</p>'
-                    + '<p class="text-[10px] text-base-content/40">click to apply</p>';
-                div.addEventListener('click', function() { applyTheme(t.cls); toast('Applied: '+t.name); });
-                container.appendChild(div);
-            });
-        }
-
-        function applyTheme(cls) {
-            var html = document.documentElement;
-            html.className = cls || '';
-            var isDark = localStorage.getItem('theme-class') && localStorage.getItem('theme-class').includes('dark');
-            if(isDark && !cls.includes('dark')) html.classList.add('dark');
-            localStorage.setItem('theme-class', html.className);
-            document.getElementById('theme-select').value = cls;
-            refreshAll();
-        }
-
-        function refreshAll() {
-            buildSemanticColors();
-            buildBaseLayers();
-            buildColorScales();
-            buildContrast();
-        }
-
-        function toast(msg) {
-            var t = document.getElementById('toast');
-            t.textContent = msg;
-            t.style.display = 'block';
-            t.className = 'toast fixed bottom-6 left-1/2 z-[999] -translate-x-1/2 rounded-selector bg-neutral px-5 py-2.5 text-xs font-medium text-neutral-content shadow-dropdown';
-            setTimeout(function(){t.style.display='none';},2000);
-        }
-
-        // ─── Populate theme select ───
-        (function() {
-            var sel = document.getElementById('theme-select');
-            var optgroup = sel.querySelector('optgroup[label="Hand-crafted"]');
-            THEMES.forEach(function(t) {
-                if(t.cls === '' || t.cls === 'dark' || t.cls === 'sepia' || t.cls === 'hospital' || t.cls === 'midnight' || t.cls === 'tokyo') return;
-                var opt = document.createElement('option');
-                opt.value = t.cls;
-                opt.textContent = t.name;
-                optgroup.parentNode.appendChild(opt);
-            });
-        })();
-
-        document.addEventListener('DOMContentLoaded', function() {
-            buildThemePreviews();
-            refreshAll();
-        });
     </script>
-    @include('partials.toast')
 </body>
 </html>

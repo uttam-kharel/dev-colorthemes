@@ -42,6 +42,12 @@ Route::get('/examples', [ViewController::class, 'examples'])->name('examples');
 // Color Explorer
 Route::get('/colors', [ViewController::class, 'colors'])->name('colors');
 
+// CSS Utilities Reference
+Route::get('/css-utilities', [ViewController::class, 'cssUtilities'])->name('css-utilities');
+
+// CSS Components (raw CSS class approach like DaisyUI)
+Route::get('/css-components', [ViewController::class, 'cssComponents'])->name('css-components');
+
 // Admin
 Route::prefix('admin')->group(function () {
     Route::get('/', [ViewController::class, 'adminDashboard'])->name('admin.dashboard');

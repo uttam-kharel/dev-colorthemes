@@ -7,9 +7,11 @@
 import Alpine from 'alpinejs'
 import collapse from '@alpinejs/collapse'
 import persist from '@alpinejs/persist'
+import intersect from '@alpinejs/intersect'
 
 Alpine.plugin(collapse)
 Alpine.plugin(persist)
+Alpine.plugin(intersect)
 window.Alpine = Alpine
 Alpine.start()
 
@@ -352,6 +354,10 @@ document.addEventListener('DOMContentLoaded', function () {
 // ─── Tooltip Initialization ───────────────────────────
 // Tooltips work via CSS .tooltip classes; no JS needed
 
+// ─── Chart.js Initialization ───────────────────────────
+import { Chart, registerables } from 'chart.js'
+Chart.register(...registerables)
+
 // ─── Console Greeting ─────────────────────────────────
 console.log('%c🧩 Lis Component System v3.0', 'font-size:1.5rem;font-weight:bold;color:oklch(62% 0.20 48)')
-console.log('%c50+ CSS components · Alpine.js · 200+ themes', 'font-size:0.875rem;color:oklch(52% 0.19 275)')
+console.log('%c50+ CSS components · Alpine.js · 200+ themes · Chart.js', 'font-size:0.875rem;color:oklch(52% 0.19 275)')
