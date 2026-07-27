@@ -10,10 +10,9 @@
                 document.documentElement.classList.add('dark');
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <title>Components — Lis Component System</title>
+            <title>Components — Lis Component System</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.font-preload')
 </head>
 <body class="bg-base-100 text-base-content font-sans flex items-center justify-center min-h-screen">
     <div class="max-w-lg mx-auto text-center px-4">

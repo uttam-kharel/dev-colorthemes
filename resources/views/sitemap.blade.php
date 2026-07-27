@@ -6,10 +6,9 @@
     <script>
         (function(){var s=localStorage.getItem('theme-class');if(s&&s!=='light'){s.split(' ').forEach(function(c){document.documentElement.classList.add(c);});}else if(window.matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.classList.add('dark');}})();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <title>Sitemap — Lis Design System</title>
+            <title>Sitemap — Lis Design System</title>
     @vite(['resources/css/app.css','resources/js/app.js'])
+    @include('partials.font-preload')
 </head>
 <body class="bg-base-100 text-base-content font-sans antialiased">
     <header class="sticky top-0 z-40 border-b border-base-200 bg-base-100/90 backdrop-blur">

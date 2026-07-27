@@ -6,9 +6,7 @@
     <script>
         (function(){var s=localStorage.getItem('theme-class');if(s&&s!=='light'){s.split(' ').forEach(function(c){document.documentElement.classList.add(c);});}else if(window.matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.classList.add('dark');}})();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <title>Pricing — Lis Design System</title>
+            <title>Pricing — Lis Design System</title>
     @vite(['resources/css/app.css','resources/js/app.js'])
     <style>
         .pricing-card { transition: transform 0.3s, box-shadow 0.3s; }
@@ -16,6 +14,7 @@
         .pricing-popular { transform: scale(1.05); }
         .pricing-popular:hover { transform: scale(1.05) translateY(-4px); }
     </style>
+    @include('partials.font-preload')
 </head>
 <body class="bg-base-100 text-base-content font-sans antialiased">
     <header class="sticky top-0 z-40 border-b border-base-200 bg-base-100/90 backdrop-blur">

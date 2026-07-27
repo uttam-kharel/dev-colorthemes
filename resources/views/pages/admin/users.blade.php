@@ -3,9 +3,8 @@
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>(function(){var s=localStorage.getItem('theme');if(s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<title>Users — Admin</title>@vite(['resources/css/app.css','resources/js/app.js'])</head>
+<title>Users — Admin</title>@vite(['resources/css/app.css','resources/js/app.js'])    @include('partials.font-preload')
+</head>
 <body class="bg-base-200 text-base-content font-sans min-h-screen">
 <header class="sticky top-0 z-40 border-b border-base-200/80 bg-base-100/80 backdrop-blur-lg"><div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6">
 <div class="flex items-center gap-3"><a href="/admin" class="flex h-8 w-8 items-center justify-center rounded-field bg-gradient-to-br from-primary to-secondary text-xs font-bold text-white">L</a><span class="text-sm font-semibold">Users</span></div>

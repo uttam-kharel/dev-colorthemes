@@ -13,9 +13,7 @@
             }
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <title>Color Palette Explorer — 200 Themes</title>
+            <title>Color Palette Explorer — 200 Themes</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .theme-card { transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; }
@@ -24,6 +22,7 @@
         .color-swatch { transition: all 0.2s ease; }
         .color-swatch:hover { transform: scale(1.15); z-index: 1; }
     </style>
+    @include('partials.font-preload')
 </head>
 <body class="bg-base-100 text-base-content font-sans" x-data="paletteApp()" x-init="init()">
 

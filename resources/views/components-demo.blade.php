@@ -88,9 +88,7 @@ $code_range = "<x-range name=\"volume\" label=\"Volume\"\n    :min=\"0\" :max=\"
                 document.documentElement.classList.add('dark');
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+            <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <title>Component Atlas — 34 Reusable Blade Components</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
@@ -110,6 +108,7 @@ $code_range = "<x-range name=\"volume\" label=\"Volume\"\n    :min=\"0\" :max=\"
         .scroll-sm::-webkit-scrollbar-track { background: transparent; }
         .scroll-sm::-webkit-scrollbar-thumb { background: var(--color-base-300); border-radius: 999px; }
     </style>
+    @include('partials.font-preload')
 </head>
 <body class="bg-base-100 text-base-content font-sans scroll-sm"
       x-data="appState()"

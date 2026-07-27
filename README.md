@@ -25,13 +25,16 @@
   - [Utility Layer](#4-utility-layer-resourcescssutilities)
   - [Theme Overrides](#5-theme-overrides-resourcescssthemes)
   - [Entry Point & Assets](#6-entry-point--assets)
+- [How to Read Long Tailwind Class Strings Faster](#-how-to-read-long-tailwind-class-strings-faster)
 - [How Dark Mode Works](#-how-dark-mode-works)
 - [How the Mobile Sidebar Works](#-how-the-mobile-sidebar-works)
 - [Blade Layouts](#-blade-layouts-public--admin)
 - [Routes & Pages](#-routes--pages)
-- [How to Achieve This Yourself (Step-by-Step)](#-how-to-achieve-this-yourself-step-by-step)
 - [How to Create Your Own Theme](#-how-to-create-your-own-theme-custom-light--dark)
+- [How to Achieve This Yourself (Step-by-Step)](#-how-to-achieve-this-yourself-step-by-step)
 - [Documentation Links & Further Reading](#-documentation-links--further-reading)
+- [Key Takeaways](#-key-takeaways)
+- [Guides](#-guides)
 
 ---
 
@@ -56,58 +59,99 @@ A full design system architecture for a hospital website using **Laravel 11** an
 ## 📂 Project Structure
 
 ```
-resources/
-├── css/
-│   ├── app.css                  ← Main entry (imports everything)
-│   ├── font.css                 ← @font-face declarations for Poppins
-│   ├── theme/
-│   │   ├── index.css            ← Barrel file (imports all theme partials)
-│   │   ├── colors.css           ← Brand & neutral color tokens
-│   │   ├── typography.css       ← Font families, type scale, weights
-│   │   ├── spacing.css          ← Spacing scale tokens
-│   │   ├── radius.css           ← Border radius tokens
-│   │   ├── shadows.css          ← Box shadow tokens
-│   │   └── animations.css       ← Keyframes & animation shorthands
-│   ├── base/
-│   │   ├── reset.css            ← Tiny resets on top of Tailwind preflight
-│   │   ├── globals.css          ← Body defaults, selection, scrollbar
-│   │   └── typography.css       ← h1-h6, p, a, ul, blockquote defaults
-│   ├── components/
-│   │   ├── button.css           ← .btn, .btn-primary, .btn-outline, etc.
-│   │   ├── card.css             ← .card, .card-hover
-│   │   ├── form.css             ← .form-input, .form-select, .form-textarea
-│   │   ├── modal.css            ← Modal dialog styles
-│   │   ├── header.css           ← Site header component
-│   │   ├── sidebar.css          ← Admin sidebar + mobile offcanvas nav
-│   │   └── table.css            ← Data table styles
-│   ├── utilities/
-│   │   ├── scrollbar.css        ← Custom scrollbar styling
-│   │   ├── text.css             ← Text helper utilities
-│   │   ├── helpers.css          ← Misc helper classes
-│   │   └── shortcuts.css        ← @utility shortcuts (badge-pill, card-glass, etc.)
-│   └── themes/
-│       ├── light.css            ← Light mode refinements
-│       ├── dark.css             ← Dark mode CSS variable overrides
-│       └── hospital.css         ← Hospital-specific decorative patterns
-├── js/
-│   └── app.js                   ← Mobile sidebar toggle logic
-├── views/
-│   ├── layouts/
-│   │   ├── public.blade.php     ← Shared public page layout (header, nav, sidebar, footer)
-│   │   └── admin.blade.php      ← Admin dashboard layout (sidebar, top bar)
-│   ├── welcome.blade.php        ← Home page (extends layouts.public)
-│   └── pages/
-│       ├── services.blade.php   ← Services page
-│       ├── doctors.blade.php    ← Doctors page
-│       ├── departments.blade.php ← Departments page
-│       ├── contact.blade.php    ← Contact page with form
-│       └── admin/
-│           └── dashboard.blade.php ← Admin dashboard page
-└── fonts/
-    ├── Poppins-Regular.woff2
-    ├── Poppins-Medium.woff2
-    ├── Poppins-SemiBold.woff2
-    └── Poppins-Bold.woff2
+.
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── Controller.php
+│   │   ├── PageController.php
+│   │   └── ViewController.php
+│   ├── Models/User.php
+│   └── Providers/AppServiceProvider.php
+│
+├── bootstrap/
+│   ├── app.php
+│   └── providers.php
+│
+├── config/                              ← Laravel config (app, auth, cache, db, etc.)
+│
+├── database/
+│   ├── factories/UserFactory.php
+│   ├── migrations/                      ← Cache, jobs, users tables
+│   ├── seeders/DatabaseSeeder.php
+│   └── database.sqlite
+│
+├── public/
+│   ├── index.php
+│   └── .htaccess
+│
+├── resources/
+│   ├── css/
+│   │   ├── app.css                     ← Main entry (imports everything)
+│   │   ├── font.css                    ← @font-face declarations for Poppins
+│   │   ├── components.css
+│   │   ├── print.css
+│   │   ├── themes/
+│   │   │   ├── index.css               ← Imports ALL theme files
+│   │   │   ├── lis-{dark,sepia,hospital,midnight,tokyo}.css  ← Hand-crafted themes
+│   │   │   ├── _all.css                ← 100 spectrum themes (generated)
+│   │   │   ├── _pro.css                ← 71 professional themes (generated)
+│   │   │   ├── _extra.css              ← 100+ extra themes (generated)
+│   │   │   ├── generate-pro.php
+│   │   │   └── generate-extra.php
+│   │   ├── tokens/
+│   │   │   ├── index.css               ← Imports all token files
+│   │   │   ├── colors.css, typography.css
+│   │   │   ├── spacing.css, shadows.css, border.css
+│   │   └── utilities/depth.css
+│   │
+│   ├── fonts/
+│   │   ├── Poppins-Regular.woff2
+│   │   ├── Poppins-Medium.woff2
+│   │   ├── Poppins-SemiBold.woff2
+│   │   ├── Poppins-Bold.woff2
+│   │   └── Poppins-ExtraBold.woff2
+│   │
+│   ├── js/app.js
+│   │
+│   └── views/
+│       ├── builder.blade.php
+│       ├── colors.blade.php
+│       ├── components.blade.php
+│       ├── components-demo.blade.php
+│       ├── css-components.blade.php
+│       ├── css-utilities.blade.php
+│       ├── docs.blade.php
+│       ├── examples.blade.php
+│       ├── playground.blade.php
+│       ├── routes-status.blade.php
+│       ├── sitemap.blade.php
+│       ├── tables.blade.php
+│       ├── welcome.blade.php
+│       ├── components/                  ← 44 UI component views
+│       ├── pages/
+│       │   ├── admin/                  ← {analytics, dashboard, settings, users}
+│       │   ├── blog, changelog, contact, departments
+│       │   ├── doctors, faq, gallery, pricing, profile, services
+│       └── partials/
+│           ├── codeblock.blade.php
+│           ├── font-preload.blade.php   ← Preload hints for self-hosted fonts
+│           └── toast.blade.php
+│
+├── routes/
+│   ├── web.php
+│   └── console.php
+│
+├── tests/
+│   ├── Feature/  {ExampleTest, RouteTest}
+│   ├── Unit/ExampleTest.php
+│   └── TestCase.php
+│
+├── Root files:
+│   ├── .env, artisan, composer.json, package.json
+│   ├── vite.config.js
+│   ├── README.md
+│   ├── SELFHOST-FONTS.md               ← Font self-hosting guide
+│   └── THEME-SYSTEM.md                 ← 200+ theme system guide
 ```
 
 ---
@@ -901,6 +945,8 @@ document.getElementById('theme-midnight').addEventListener('click', function() {
 | Hardcoded values (`bg-white`, `text-black`) | **Override for each theme** | `bg-white dark:bg-surface midnight:bg-slate-800` |
 | Tailwind named colors (`bg-slate-100`) | **Override or use `:where()` scoping** | Depends on the color |
 
+> 🎨 **Full theme system reference:** See [`THEME-SYSTEM.md`](./THEME-SYSTEM.md) — covers the 200+ theme architecture, OKLCH color space, PHP generators, and custom variant registration.
+
 ### CSS Variable Reference
 
 Here's every variable you can override to create a theme:
@@ -1115,6 +1161,8 @@ Add the flash-prevention script to your `<head>` and the toggle button + JS.
 3. Create `resources/css/font.css` with `@font-face` declarations
 4. Import `font.css` in `app.css`
 
+> 📘 **Full guide:** See [`SELFHOST-FONTS.md`](./SELFHOST-FONTS.md) — covers downloading, `@font-face`, preloading, and verification.
+
 ### Step 11: Set Up Routes & Pages
 
 Create a `PageController`, add routes in `web.php`, and create Blade views in `resources/views/`.
@@ -1197,9 +1245,19 @@ Then each page extends it:
 
 | Topic | Link |
 |---|---|
+| **📘 Self-Hosted Fonts Guide** | [`SELFHOST-FONTS.md`](./SELFHOST-FONTS.md) — full step-by-step guide |
 | **Google Fonts Downloader** | [google-webfonts-helper](https://gwfh.mranftl.com/fonts) |
 | **WOFF2 Spec** | [MDN — WOFF2](https://developer.mozilla.org/en-US/docs/Web/Guide/WOFF2) |
 | **font-display** | [MDN — font-display](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display) |
+
+---
+
+## 📘 Guides
+
+| Guide | Description |
+|---|---|
+| [`SELFHOST-FONTS.md`](./SELFHOST-FONTS.md) | Self-host Poppins fonts — download, @font-face, preload, verify |
+| [`THEME-SYSTEM.md`](./THEME-SYSTEM.md) | 200+ theme system — OKLCH colors, PHP generators, custom variants |
 
 ### Tools Used
 

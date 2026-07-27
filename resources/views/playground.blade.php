@@ -7,9 +7,7 @@
         (function(){var s=localStorage.getItem('theme');var d=document.documentElement;if(s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme:dark)').matches))d.classList.add('dark');})();
     </script>
     <title>Theme Playground — Lis Design System</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+            @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .theme-search:focus + .theme-dropdown,
         .theme-dropdown:hover { display: block; }
@@ -28,6 +26,7 @@
         @keyframes progress-fill { from { width: 0%; } }
         .progress-animate::after { animation: progress-fill 2s ease-out forwards; }
     </style>
+    @include('partials.font-preload')
 </head>
 <body class="bg-base-100 text-base-content font-sans">
 

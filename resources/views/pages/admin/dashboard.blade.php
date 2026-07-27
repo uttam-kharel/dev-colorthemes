@@ -26,10 +26,9 @@ $apptsData = '[{"label":"Appointments","data":[45,52,48,55,50,25,15],"color":"#6
                 document.documentElement.classList.add('dark');
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <title>Admin Dashboard — Lis Component System</title>
+            <title>Admin Dashboard — Lis Component System</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.font-preload')
 </head>
 <body class="bg-base-200 text-base-content font-sans min-h-screen">
 

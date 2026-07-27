@@ -8,13 +8,12 @@
         var currentTheme='';
         function setTheme(name){var html=document.documentElement;html.className='';currentTheme=name;if(name&&name!=='light'){html.classList.add(name);if(document.getElementById('dm-toggle')&&document.getElementById('dm-toggle').dataset.dark==='true'){html.classList.add('dark');}}localStorage.setItem('theme-class',html.className);}
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <title>Data Tables — Lis Design System</title>
+            <title>Data Tables — Lis Design System</title>
     @vite(['resources/css/app.css','resources/js/app.js'])
     <style>
         .action-dd {position:relative;}.action-dd .dd-menu{display:none;position:absolute;right:0;top:100%;z-index:50;min-width:10rem;}.action-dd.open .dd-menu{display:block;}.action-dd .dd-backdrop{display:none;position:fixed;inset:0;z-index:40;}.action-dd.open .dd-backdrop{display:block;}.sort-icon{opacity:0;transition:opacity 0.15s;}th:hover .sort-icon{opacity:0.4;}th .sort-icon.active{opacity:1;}.row-expand{display:none;}.row-expand.open{display:table-row;}@media(max-width:768px){.table-card-view thead{display:none;}.table-card-view tbody,.table-card-view tr,.table-card-view td{display:block;}.table-card-view tr{border:1px solid var(--color-base-300);border-radius:var(--radius-box);padding:1rem;margin-bottom:0.75rem;background:var(--color-base-100);}.table-card-view td{padding:0.375rem 0;border:none;display:flex;justify-content:space-between;font-size:0.8125rem;}.table-card-view td::before{content:attr(data-label);font-weight:600;color:var(--color-base-content);opacity:0.6;}}.badge-count{display:inline-flex;align-items:center;justify-content:center;min-width:1.25rem;height:1.25rem;border-radius:9999px;padding:0 0.375rem;font-size:0.6875rem;font-weight:600;}.toast-notif{position:fixed;bottom:1.5rem;left:50%;z-index:999;transform:translateX(-50%);border-radius:var(--radius-selector);padding:0.625rem 1.25rem;font-size:0.8125rem;font-weight:500;box-shadow:var(--shadow-dropdown);transition:opacity 0.3s,transform 0.3s;opacity:0;pointer-events:none;}.toast-notif.show{opacity:1;pointer-events:auto;}
     </style>
+    @include('partials.font-preload')
 </head>
 <body class="bg-base-100 text-base-content font-sans antialiased">
     <div id="toast" class="toast-notif bg-neutral text-neutral-content"></div>
