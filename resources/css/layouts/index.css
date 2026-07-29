@@ -1,0 +1,290 @@
+/* ========================================
+   🎯 Layout Components Package
+   Complete reusable layout CSS
+   ======================================== */
+
+/* ─── Global layout utilities ─── */
+@utility layout-container {
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+@utility layout-sticky-footer {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100dvh;
+}
+@utility layout-full {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── Sidebar Layout ─── */
+@utility layout-sidebar-grid {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    min-height: 100dvh;
+}
+@media (max-width: 1024px) {
+    .layout-sidebar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Dashboard Layout ─── */
+@utility layout-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+}
+@utility layout-chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+@media (max-width: 768px) {
+    .layout-chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Card Grid ─── */
+@utility layout-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+/* ─── Holy Grail ─── */
+@utility layout-holy-grail {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100dvh;
+}
+@utility layout-holy-body {
+    display: grid;
+    grid-template-columns: 16rem 1fr 16rem;
+    flex: 1;
+}
+@media (max-width: 768px) {
+    .layout-holy-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Pricing Grid ─── */
+@utility layout-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+@media (max-width: 768px) {
+    .layout-pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* ─── Kanban ─── */
+@utility layout-kanban {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    min-height: 60vh;
+    overflow-x: auto;
+}
+@media (max-width: 768px) {
+    .layout-kanban {
+        grid-template-columns: repeat(3, 18rem);
+    }
+}
+
+/* ─── Chat ─── */
+@utility layout-chat {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    height: 100dvh;
+}
+@media (max-width: 768px) {
+    .layout-chat {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Settings ─── */
+@utility layout-settings {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    min-height: 80dvh;
+}
+@media (max-width: 768px) {
+    .layout-settings {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Team Grid ─── */
+@utility layout-team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+/* ─── Magazine ─── */
+@utility layout-magazine-hero {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+@utility layout-magazine-bottom {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+@media (max-width: 768px) {
+    .layout-magazine-hero { grid-template-columns: 1fr; }
+    .layout-magazine-bottom { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+    .layout-magazine-bottom { grid-template-columns: 1fr; }
+}
+
+/* ─── Split Screen ─── */
+@utility layout-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 30rem;
+}
+@media (max-width: 768px) {
+    .layout-split { grid-template-columns: 1fr; }
+}
+
+/* ─── Auth ─── */
+@utility layout-auth {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+@utility layout-auth-card {
+    width: 100%;
+    max-width: 24rem;
+    padding: 2rem;
+}
+
+/* ─── Gallery Grid ─── */
+@utility layout-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.75rem;
+}
+
+/* ─── Masonry ─── */
+@utility layout-masonry {
+    columns: 3;
+    column-gap: 1rem;
+}
+.layout-masonry > * {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+}
+@media (max-width: 768px) {
+    .layout-masonry { columns: 2; }
+}
+@media (max-width: 480px) {
+    .layout-masonry { columns: 1; }
+}
+
+/* ─── Carousel ─── */
+@utility layout-carousel {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+@utility layout-carousel-item {
+    flex-shrink: 0;
+    scroll-snap-align: center;
+}
+
+/* ─── Zwizard ─── */
+@utility layout-wizard-content {
+    border: 1px solid var(--color-base-200);
+    border-radius: var(--radius-box);
+    padding: 1.5rem;
+    min-height: 12rem;
+}
+@utility layout-wizard-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+/* ─── Asymmetric Grid ─── */
+@utility layout-asymmetric {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+@media (max-width: 768px) {
+    .layout-asymmetric { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+    .layout-asymmetric { grid-template-columns: 1fr; }
+}
+
+/* ─── Staggered ─── */
+@utility layout-staggered {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 4rem;
+    gap: 1rem;
+}
+@media (max-width: 768px) {
+    .layout-staggered { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+    .layout-staggered { grid-template-columns: 1fr; }
+}
+
+/* ─── Contact ─── */
+@utility layout-contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+}
+@media (max-width: 640px) {
+    .layout-contact { grid-template-columns: 1fr; }
+}
+
+/* ─── Analytics ─── */
+@utility layout-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.75rem;
+}
+
+/* ─── Article ─── */
+@utility layout-article {
+    max-width: 65ch;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 2rem 1rem;
+}
+
+/* ─── Comp Hover Effects ─── */
+@utility layout-hover-lift {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.2s ease;
+}
+.layout-hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px color-mix(in oklab, var(--color-base-300) 50%, transparent);
+}

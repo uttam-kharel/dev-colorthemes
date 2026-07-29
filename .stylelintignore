@@ -1,0 +1,19 @@
+# Dependencies
+/node_modules
+/vendor
+
+# Build output
+/public/build
+/dist
+
+# Generated CSS (spectrum themes, pro themes, extra themes)
+resources/css/themes/_all.css
+resources/css/themes/_pro.css
+resources/css/themes/_extra.css
+
+# Laravel
+/bootstrap/cache
+/storage
+
+# Logs
+*.log

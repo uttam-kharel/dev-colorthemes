@@ -161,6 +161,31 @@ CODE;
         return view('sitemap');
     }
 
+    public function layouts()
+    {
+        return view('layouts');
+    }
+
+    public function layoutComponents()
+    {
+        return view('layout-components');
+    }
+
+    public function responsivePatterns()
+    {
+        return view('responsive-patterns');
+    }
+
+    public function guide()
+    {
+        return view('guide');
+    }
+
+    public function usageGuide()
+    {
+        return view('usage-guide');
+    }
+
     public function routesStatus()
     {
         $routes = [];

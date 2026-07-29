@@ -3,69 +3,51 @@
         --border: 1px;
         --depth: 1;
         --noise: 0;
-
-        --color-primary: oklch(65% 0.18 280);
-        --color-primary-content: oklch(95% 0.02 280);
-
-        --color-secondary: oklch(60% 0.15 240);
-        --color-secondary-content: oklch(95% 0.02 240);
-
-        --color-accent: oklch(72% 0.12 200);
-        --color-accent-content: oklch(15% 0.02 200);
-
-        --color-neutral: oklch(35% 0.03 270);
-        --color-neutral-content: oklch(90% 0.01 270);
-
-        --color-base-100: oklch(12% 0.02 270);
-        --color-base-200: oklch(17% 0.025 270);
-        --color-base-300: oklch(22% 0.03 270);
-        --color-base-content: oklch(90% 0.01 270);
-
-        --color-info: oklch(70% 0.14 240);
-        --color-info-content: oklch(15% 0.02 240);
-
-        --color-success: oklch(68% 0.14 150);
-        --color-success-content: oklch(15% 0.02 150);
-
-        --color-warning: oklch(75% 0.14 75);
-        --color-warning-content: oklch(18% 0.02 75);
-
-        --color-error: oklch(65% 0.18 25);
-        --color-error-content: oklch(95% 0.02 25);
+        --color-primary: oklch(65% 0.18 280deg);
+        --color-primary-content: oklch(95% 0.02 280deg);
+        --color-secondary: oklch(60% 0.15 240deg);
+        --color-secondary-content: oklch(95% 0.02 240deg);
+        --color-accent: oklch(72% 0.12 200deg);
+        --color-accent-content: oklch(15% 0.02 200deg);
+        --color-neutral: oklch(35% 0.03 270deg);
+        --color-neutral-content: oklch(90% 0.01 270deg);
+        --color-base-100: oklch(12% 0.02 270deg);
+        --color-base-200: oklch(17% 0.025 270deg);
+        --color-base-300: oklch(22% 0.03 270deg);
+        --color-base-content: oklch(90% 0.01 270deg);
+        --color-info: oklch(70% 0.14 240deg);
+        --color-info-content: oklch(15% 0.02 240deg);
+        --color-success: oklch(68% 0.14 150deg);
+        --color-success-content: oklch(15% 0.02 150deg);
+        --color-warning: oklch(75% 0.14 75deg);
+        --color-warning-content: oklch(18% 0.02 75deg);
+        --color-error: oklch(65% 0.18 25deg);
+        --color-error-content: oklch(95% 0.02 25deg);
     }
 
     .midnight.dark {
         --border: 1px;
         --depth: 1;
         --noise: 0;
-
-        --color-primary: oklch(72% 0.16 280);
-        --color-primary-content: oklch(15% 0.02 280);
-
-        --color-secondary: oklch(68% 0.14 240);
-        --color-secondary-content: oklch(15% 0.02 240);
-
-        --color-accent: oklch(78% 0.12 200);
-        --color-accent-content: oklch(15% 0.02 200);
-
-        --color-neutral: oklch(30% 0.025 270);
-        --color-neutral-content: oklch(88% 0.01 270);
-
-        --color-base-100: oklch(10% 0.015 270);
-        --color-base-200: oklch(14% 0.018 270);
-        --color-base-300: oklch(19% 0.02 270);
-        --color-base-content: oklch(92% 0.01 270);
-
-        --color-info: oklch(75% 0.13 240);
-        --color-info-content: oklch(15% 0.02 240);
-
-        --color-success: oklch(74% 0.13 150);
-        --color-success-content: oklch(15% 0.02 150);
-
-        --color-warning: oklch(80% 0.13 75);
-        --color-warning-content: oklch(18% 0.02 75);
-
-        --color-error: oklch(70% 0.16 25);
-        --color-error-content: oklch(15% 0.02 25);
+        --color-primary: oklch(72% 0.16 280deg);
+        --color-primary-content: oklch(15% 0.02 280deg);
+        --color-secondary: oklch(68% 0.14 240deg);
+        --color-secondary-content: oklch(15% 0.02 240deg);
+        --color-accent: oklch(78% 0.12 200deg);
+        --color-accent-content: oklch(15% 0.02 200deg);
+        --color-neutral: oklch(30% 0.025 270deg);
+        --color-neutral-content: oklch(88% 0.01 270deg);
+        --color-base-100: oklch(10% 0.015 270deg);
+        --color-base-200: oklch(14% 0.018 270deg);
+        --color-base-300: oklch(19% 0.02 270deg);
+        --color-base-content: oklch(92% 0.01 270deg);
+        --color-info: oklch(75% 0.13 240deg);
+        --color-info-content: oklch(15% 0.02 240deg);
+        --color-success: oklch(74% 0.13 150deg);
+        --color-success-content: oklch(15% 0.02 150deg);
+        --color-warning: oklch(80% 0.13 75deg);
+        --color-warning-content: oklch(18% 0.02 75deg);
+        --color-error: oklch(70% 0.16 25deg);
+        --color-error-content: oklch(15% 0.02 25deg);
     }
 }

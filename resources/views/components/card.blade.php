@@ -78,7 +78,7 @@
 
             @if($actions)
                 <div class="card-actions">
-                    {{ $actions }}
+                    {!! $actions !!}
                 </div>
             @endif
         </div>

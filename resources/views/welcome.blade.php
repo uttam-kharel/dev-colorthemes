@@ -29,6 +29,10 @@
             <div class="flex items-center gap-2 sm:gap-3">
                 <a href="/docs" class="text-xs text-base-content/50 hover:text-base-content transition-colors">Docs</a>
                 <a href="/components-demo" class="text-xs text-base-content/50 hover:text-base-content transition-colors">Components</a>
+                <a href="/layouts" class="text-xs text-base-content/50 hover:text-base-content transition-colors">Layouts</a>
+                <a href="/responsive-patterns" class="text-xs text-base-content/50 hover:text-base-content transition-colors">Responsive</a>
+                <a href="/guide" class="text-xs text-base-content/50 hover:text-base-content transition-colors">Guide</a>
+                <a href="/usage-guide" class="text-xs text-base-content/50 hover:text-base-content transition-colors">Usage</a>
                 <a href="/admin" class="text-xs text-base-content/50 hover:text-base-content transition-colors">Dashboard</a>
                 <a href="/playground" class="text-xs text-base-content/50 hover:text-base-content transition-colors">Playground</a>
                 <span class="text-base-content/20">|</span>

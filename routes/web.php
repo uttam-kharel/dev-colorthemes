@@ -64,3 +64,18 @@ Route::get('/sitemap', [ViewController::class, 'sitemap'])->name('sitemap');
 
 // Route Status — shows all registered routes and cache status
 Route::get('/routes-status', [ViewController::class, 'routesStatus'])->name('routes-status');
+
+// Layout Patterns — inspired by Figma resource library
+Route::get('/layouts', [ViewController::class, 'layouts'])->name('layouts');
+
+// Layout Components — reusable Blade layout components (all 30)
+Route::get('/layout-components', [ViewController::class, 'layoutComponents'])->name('layout-components');
+
+// Mobile-First Responsive Patterns — comprehensive responsive patterns guide
+Route::get('/responsive-patterns', [ViewController::class, 'responsivePatterns'])->name('responsive-patterns');
+
+// CSS Architecture Guide — comprehensive CSS organization & layout guide
+Route::get('/guide', [ViewController::class, 'guide'])->name('guide');
+
+// Practical Usage Guide — skeletons, component composition, real-world patterns
+Route::get('/usage-guide', [ViewController::class, 'usageGuide'])->name('usage-guide');

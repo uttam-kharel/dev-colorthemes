@@ -18,7 +18,7 @@
 
         
     <title>Docs — Theme Design System</title>
-    @vite(['resources/css/app.css', 'resources/css/print.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/base/print.css', 'resources/js/app.js'])
     @include('partials.font-preload')
 </head>
 
@@ -83,6 +83,10 @@
                 <a href="#custom" class="block rounded-field px-3 py-1.5 text-base-content/60 transition-colors hover:bg-base-200 hover:text-base-content">🔧 Custom Components</a>
                 <a href="#deployment" class="block rounded-field px-3 py-1.5 text-base-content/60 transition-colors hover:bg-base-200 hover:text-base-content">🚢 Deployment</a>
                 <a href="#themes-demo" class="block rounded-field px-3 py-1.5 text-base-content/60 transition-colors hover:bg-base-200 hover:text-base-content">🎪 Live Demo</a>
+                <div class="mt-4 pt-4 border-t border-base-200">
+                    <a href="/layouts" class="block rounded-field px-3 py-1.5 text-primary font-medium hover:bg-primary/5">🎯 Layout Patterns →</a>
+                    <a href="/guide" class="block rounded-field px-3 py-1.5 text-primary font-medium hover:bg-primary/5">📖 CSS Guide →</a>
+                </div>
             </div>
         </nav>
 

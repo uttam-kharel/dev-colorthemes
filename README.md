@@ -19,7 +19,7 @@
 - [Project Structure](#-project-structure)
 - [CSS Architecture — Why Broken Into Multiple Files?](#-css-architecture--why-broken-into-multiple-files)
 - [File-by-File Explanation](#-file-by-file-explanation)
-  - [Theme Layer](#1-theme-layer-resourcescsstheme)
+  - [Token Layer](#1-token-layer-resourcescsstokens)
   - [Base Layer](#2-base-layer-resourcescssbase)
   - [Component Layer](#3-component-layer-resourcescsscomponents)
   - [Utility Layer](#4-utility-layer-resourcescssutilities)
@@ -87,9 +87,11 @@ A full design system architecture for a hospital website using **Laravel 11** an
 ├── resources/
 │   ├── css/
 │   │   ├── app.css                     ← Main entry (imports everything)
-│   │   ├── font.css                    ← @font-face declarations for Poppins
-│   │   ├── components.css
-│   │   ├── print.css
+│   │   ├── base/
+│   │   │   ├── font.css                ← @font-face declarations for Poppins
+│   │   │   └── print.css               ← Print styles (separate Vite entry)
+│   │   ├── components/
+│   │   │   └── index.css               ← UI component layer
 │   │   ├── themes/
 │   │   │   ├── index.css               ← Imports ALL theme files
 │   │   │   ├── lis-{dark,sepia,hospital,midnight,tokyo}.css  ← Hand-crafted themes
@@ -102,7 +104,6 @@ A full design system architecture for a hospital website using **Laravel 11** an
 │   │   │   ├── index.css               ← Imports all token files
 │   │   │   ├── colors.css, typography.css
 │   │   │   ├── spacing.css, shadows.css, border.css
-│   │   └── utilities/depth.css
 │   │
 │   ├── fonts/
 │   │   ├── Poppins-Regular.woff2
@@ -213,11 +214,11 @@ LESS SPECIFICITY ─────────────────────
 
 ## 📁 File-by-File Explanation
 
-### 1. Theme Layer (`resources/css/theme/`)
+### 1. Token Layer (`resources/css/tokens/`)
 
 These files define **design tokens** — the raw values that everything else references.
 
-#### `theme/index.css`
+#### `tokens/index.css`
 The barrel file that imports all theme files. Think of it as a table of contents.
 
 ```css
@@ -229,7 +230,7 @@ The barrel file that imports all theme files. Think of it as a table of contents
 @import './animations.css';
 ```
 
-#### `theme/colors.css`
+#### `tokens/colors.css`
 
 Defines the **brand palette**, **neutral palette**, and **semantic colors** inside `@theme`.
 
@@ -246,7 +247,7 @@ Defines the **brand palette**, **neutral palette**, and **semantic colors** insi
 
 **📚 Docs:** [Tailwind v4 — Theme Variables](https://tailwindcss.com/docs/theme)
 
-#### `theme/typography.css`
+#### `tokens/typography.css`
 
 Defines font families, type scale, font weights, and letter spacing.
 
@@ -262,7 +263,7 @@ Defines font families, type scale, font weights, and letter spacing.
 
 These generate classes like `font-sans`, `font-display`, `text-4xl`, `font-semibold`, `tracking-tight`.
 
-#### `theme/animations.css`
+#### `tokens/animations.css`
 
 Custom keyframes and animation shorthands:
 
@@ -282,60 +283,24 @@ Usage: `class="animate-fade-in-down"`, `class="animate-heartbeat"`
 
 These files set **default styles for bare HTML elements** inside `@layer base`.
 
-#### `base/reset.css`
+The `base/` directory holds foundational styles:
 
-Tiny resets on top of Tailwind's built-in preflight:
-- `-webkit-tap-highlight-color: transparent` (removes mobile tap flash)
-- Global `:focus-visible` outline
-- Image/Media max-width defaults
+| File | Purpose |
+|---|---|
+| `font.css` | `@font-face` declarations for self-hosted Poppins (all 5 weights) |
+| `print.css` | Print-specific styles for pages that need a print stylesheet |
 
-#### `base/globals.css`
-
-Body defaults, selection color, scroll behavior:
-
-```css
-@layer base {
-    body {
-        font-family: var(--font-sans);
-        font-size: var(--text-base);
-        line-height: var(--text-base--line-height);
-        color: var(--color-neutral-900);
-        background-color: var(--color-neutral-100);
-        min-height: 100dvh;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-        transition: color 0.3s ease, background-color 0.3s ease;
-    }
-    ::selection {
-        background-color: var(--color-brand-200);
-        color: var(--color-brand-900);
-    }
-}
-```
-
-#### `base/typography.css`
-
-Rich text defaults for headings, paragraphs, links, lists, blockquotes:
-
-```css
-@layer base {
-    h1 { font-family: var(--font-display); font-size: var(--text-4xl); }
-    a { color: var(--color-brand-500); }
-    a:hover { color: var(--color-brand-600); text-decoration: underline; }
-}
-```
-
-**💡 Why two `typography.css` files?**
-- `theme/typography.css` = **raw values** (what sizes exist?)
-- `base/typography.css` = **applied defaults** (how should `<h1>` look?)
+**💡 Why `typography.css` not in `base/`?**
+- `tokens/typography.css` = **raw values** in `@theme {}` (type scale, font weights)
+- Actual element defaults (`h1`, `p`) are handled by Tailwind's preflight + utility classes directly in Blade views
 
 ---
 
 ### 3. Component Layer (`resources/css/components/`)
 
-Reusable UI patterns inside `@layer components`.
+Reusable UI patterns inside `@layer components`. All components live in a single barrel file at `resources/css/components/index.css`, organized into these groups:
 
-#### `components/button.css`
+#### Button styles
 
 Base `.btn` class with size and variant modifiers:
 
@@ -357,14 +322,14 @@ Base `.btn` class with size and variant modifiers:
 
 **📚 Docs:** [Tailwind — Buttons](https://tailwindcss.com/docs/buttons)
 
-#### `components/card.css`
+#### Card styles
 
 ```html
 <div class="card">Basic card</div>
 <div class="card card-hover">Card with hover lift effect</div>
 ```
 
-#### `components/form.css`
+#### Form styles
 
 ```html
 <input class="form-input" />
@@ -374,38 +339,29 @@ Base `.btn` class with size and variant modifiers:
 
 All styled with `transition-colors` and `focus:ring` for consistent form appearance.
 
-#### `components/modal.css`
+#### Modal styles
 Modal overlay and dialog panel with backdrop blur.
 
-#### `components/header.css`
+#### Header styles
 Site header component styles.
 
-#### `components/sidebar.css`
+#### Sidebar styles
 **Two things in one file:**
 1. Admin panel sidebar (`.sidebar`, `.sidebar-link`, etc.) — the original component
 2. Mobile offcanvas navigation (`.mobile-sidebar-overlay`, `.mobile-sidebar-panel`) — added later
 
-#### `components/table.css`
+#### Table styles
 Data table with striped rows and hover states.
 
 ---
 
-### 4. Utility Layer (`resources/css/utilities/`)
+### 4. Utility Layer
 
-Small, single-purpose helper classes.
+The `@utility` Shortcuts (see below) fill the role that a dedicated utility directory would serve. In this project, `depth.css` lives in `base/` rather than `utilities/` because it defines foundational `@utility` directives (border-default, border-depth, depth-shadow) that are closer to base-level concerns:
 
-#### `utilities/scrollbar.css`
-Custom scrollbar styling (thin, branded scrollbar).
+#### `@utility` Shortcuts
 
-#### `utilities/text.css`
-Text helper utilities (truncation, wrapping, etc.).
-
-#### `utilities/helpers.css`
-Miscellaneous utility classes.
-
-#### `utilities/shortcuts.css` — ⚡ `@utility` Shortcuts
-
-This file defines **custom Tailwind v4 utility classes** using the `@utility` directive. These collapse frequently-repeated class patterns into single, meaningful class names.
+This project uses custom Tailwind v4 utility classes via the `@utility` directive to collapse frequently-repeated class patterns:
 
 ```css
 @utility badge-pill {
@@ -478,27 +434,17 @@ Hospital-specific decorative patterns (medical cross background, hero overlays).
 The most important file. It imports everything in the correct **dependency order**:
 
 ```css
-@import 'tailwindcss';          /* 1. Tailwind itself */
-@custom-variant dark (...);      /* 2. Dark mode strategy */
-@source '../views';              /* 3. Scan paths for classes */
-@import './theme/index.css';     /* 4. Design tokens */
-@import './base/reset.css';      /* 5. Base layer */
-@import './base/globals.css';
-@import './base/typography.css';
-@import './components/button.css'; /* 6. Components */
-@import './components/card.css';
-@import './components/form.css';
-@import './components/modal.css';
-@import './components/header.css';
-@import './components/sidebar.css';
-@import './components/table.css';
-@import './utilities/scrollbar.css';  /* 7. Utilities */
-@import './utilities/text.css';
-@import './utilities/helpers.css';
-@import './utilities/shortcuts.css';  /* ⚡ @utility shortcuts */
-@import './themes/light.css';      /* 8. Theme overrides */
-@import './themes/dark.css';
-@import './themes/hospital.css';
+@import "tailwindcss";         /* 1. Tailwind itself */
+@import "./base/font.css";        /* 2. Self-hosted fonts */
+@import "./tokens/index.css";     /* 3. Design tokens → utility classes */
+@import "./themes/index.css";     /* 4. Theme variable overrides */
+@import "./components/index.css"; /* 5. UI component layer */
+@import "./base/depth.css";         /* 6. Depth & border utilities */
+
+@source "../**/*.blade.php";       /* Scan Blade files for classes */
+@source "../**/*.js";
+
+@custom-variant dark (&:where(.dark, .dark *));
 ```
 
 **Order matters because:**
@@ -507,7 +453,7 @@ The most important file. It imports everything in the correct **dependency order
 - Utilities come last (they should win specificity battles)
 - Theme overrides come last (dark mode overrides everything)
 
-#### `font.css`
+#### `base/font.css`
 Self-hosts Poppins via `@font-face`:
 
 ```css
@@ -521,8 +467,14 @@ Self-hosts Poppins via `@font-face`:
 
 **💡 `font-display: swap`** — prevents invisible text while font loads. Text renders in a system font first, then swaps to Poppins when loaded.
 
+#### `base/print.css`
+Print-specific styles, loaded as a separate Vite entry point for pages that need a print stylesheet.
+
 #### `vite.config.js`
 Removed the `bunny()` font plugin since fonts are now self-hosted locally.
+
+#### `components/index.css`
+All UI component styles — buttons, cards, forms, modals, tables — in a single barrel file. Keeps the CSS layer clean without scattering component classes across many files.
 
 ---
 
@@ -1069,6 +1021,8 @@ export default defineConfig({
 });
 ```
 
+> 💡 If you need a print stylesheet, add `'resources/css/base/print.css'` to the input array.
+
 ### Step 3: Set Up `app.css`
 
 Create `resources/css/app.css` with:
@@ -1082,7 +1036,7 @@ Create `resources/css/app.css` with:
 
 ### Step 4: Create Theme Tokens
 
-Create `resources/css/theme/` with `colors.css`, `typography.css`, `spacing.css`, etc.
+Create `resources/css/tokens/` with `colors.css`, `typography.css`, `spacing.css`, etc.
 
 Each file uses `@theme { ... }` to define CSS variables that Tailwind converts into utility classes.
 
@@ -1090,7 +1044,17 @@ Each file uses `@theme { ... }` to define CSS variables that Tailwind converts i
 
 ### Step 5: Create Base Styles
 
-Create `resources/css/base/` with `reset.css`, `globals.css`, `typography.css`.
+The `base/` directory holds foundational styles — font loading and print CSS:
+
+| File | Purpose |
+|---|---|
+| `font.css` | `@font-face` declarations for self-hosted fonts |
+| `print.css` | Print-specific override styles (separate Vite entry) |
+
+In a full project, you'd also add:
+- **`reset.css`** — Tiny resets beyond Tailwind's preflight (`-webkit-tap-highlight-color`, `:focus-visible` outlines, image max-widths)
+- **`globals.css`** — Body defaults, selection color, smooth scroll, font smoothing
+- **`typography.css`** — Rich text defaults for `h1`–`h6`, `p`, `a`, `ul`, `blockquote` inside `@layer base { }`
 
 Use `@layer base { ... }` to define default element styles.
 
@@ -1098,9 +1062,9 @@ Use `@layer base { ... }` to define default element styles.
 
 ### Step 6: Create Components
 
-Create `resources/css/components/` with `button.css`, `card.css`, `form.css`, etc.
+Create `resources/css/components/index.css` with all your UI patterns:
 
-Use `@layer components { ... }` to define reusable patterns.
+Use `@layer components { ... }` to define reusable patterns like buttons, cards, and forms.
 
 ### Step 7: Create `@utility` Shortcuts (Optional)
 
@@ -1145,21 +1109,23 @@ Add the flash-prevention script to your `<head>` and the toggle button + JS.
 ### Step 9: Import Everything in `app.css`
 
 ```css
-@import 'tailwindcss';
-@custom-variant dark (...);
-@source '../views';
-@import './theme/index.css';
-@import './base/reset.css';
-@import './components/button.css';
-@import './themes/dark.css';
+@import "tailwindcss";
+@import "./base/font.css";
+@import "./tokens/index.css";
+@import "./themes/index.css";
+@import "./components/index.css";
+@import "./base/depth.css";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@custom-variant dark (&:where(.dark, .dark *));
 ```
 
 ### Step 10: Self-Host Fonts
 
 1. Download `.woff2` files from Google Fonts
 2. Put them in `resources/fonts/`
-3. Create `resources/css/font.css` with `@font-face` declarations
-4. Import `font.css` in `app.css`
+3. Create `resources/css/base/font.css` with `@font-face` declarations
+4. Import `./base/font.css` in `app.css`
 
 > 📘 **Full guide:** See [`SELFHOST-FONTS.md`](./SELFHOST-FONTS.md) — covers downloading, `@font-face`, preloading, and verification.
 

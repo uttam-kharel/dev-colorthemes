@@ -15,7 +15,7 @@ $code_badge_vars = "<x-badge variant=\"solid\" color=\"primary\">Solid</x-badge>
 
 $code_alert = "<x-alert type=\"info\" title=\"Information\" dismissible>\n    Your appointment is confirmed.\n</x-alert>\n<x-alert type=\"success\" title=\"Success\" dismissible>Done!</x-alert>\n<x-alert type=\"warning\" title=\"Warning\">Expiring soon</x-alert>\n<x-alert type=\"error\" title=\"Error\" dismissible>Failed</x-alert>\n<x-alert type=\"outline\" title=\"Note\">Custom message</x-alert>";
 
-$code_modal = "<x-modal size=\"md\" title=\"Confirm\">\n    <x-slot:trigger>\n        <x-button>Open Modal</x-button>\n    </x-slot:trigger>\n    <p>Modal body content...</p>\n    <x-slot:footer>\n        <x-button variant=\"ghost\" @click=\"open = false\">Cancel</x-button>\n        <x-button @click=\"open = false\">Confirm</x-button>\n    </x-slot:footer>\n</x-modal>";
+$code_modal = "<x-modal size=\"md\" title=\"Confirm\">\n    @slot('trigger')\n        <x-button>Open Modal</x-button>\n    @endslot\n    <p>Modal body content...</p>\n    @slot('footer')\n        <x-button variant=\"ghost\" @click=\"open = false\">Cancel</x-button>\n        <x-button @click=\"open = false\">Confirm</x-button>\n    @endslot\n</x-modal>";
 
 $code_tab = "<x-tabs variant=\"underline\" :tabs=\"[\n    ['id' => 'tab1', 'label' => ' First', 'content' => '<p>Content 1</p>'],\n    ['id' => 'tab2', 'label' => ' Second', 'content' => '<p>Content 2</p>'],\n    ['id' => 'tab3', 'label' => ' Disabled', 'disabled' => true],\n]\" active=\"tab1\" />";
 
@@ -47,7 +47,7 @@ $code_steps = "<x-steps :steps=\"[\n    ['label' => 'Step 1', 'description' => '
 
 $code_icon = "<x-icon icon=\"🔥\" size=\"lg\" />\n<x-icon icon=\"❤️\" size=\"md\" class=\"text-error\" />\n<x-icon icon=\"🚀\" size=\"sm\" />\n{{-- SVG variant --}}\n<x-icon type=\"svg\" size=\"md\">\n    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 13l4 4L19 7\" />\n</x-icon>";
 
-$code_indicator = "<x-indicator position=\"top-end\" color=\"error\">\n    <x-slot:trigger>\n        <x-button size=\"sm\">Inbox</x-button>\n    </x-slot:trigger>\n    3\n</x-indicator>";
+$code_indicator = "<x-indicator position=\"top-end\" color=\"error\">\n    @slot('trigger')\n        <x-button size=\"sm\">Inbox</x-button>\n    @endslot\n    3\n</x-indicator>";
 
 $code_kbd = "<x-kbd :keys=\"['Ctrl', 'C']\" />\n<x-kbd :keys=\"['⌘', 'K']\" />\n<x-kbd :keys=\"['Ctrl', 'Shift', 'S']\" />\n<x-kbd>Single key</x-kbd>";
 
@@ -74,6 +74,9 @@ $code_drawer = "<x-drawer side=\"left\">\n    <x-slot:menu>\n        <div class=
 $code_fileinput = "<x-file-input name=\"doc\" label=\"Upload\" accept=\".pdf,.doc\" />\n\n<x-file-input name=\"images\" label=\"Images\"\n    accept=\"image/*\" :multiple=\"true\" :preview=\"true\" />";
 
 $code_range = "<x-range name=\"volume\" label=\"Volume\"\n    :min=\"0\" :max=\"100\" :value=\"50\"\n    color=\"primary\" :showValue=\"true\" />";
+
+// ===== Side Card Actions (passed to card component as rendered HTML) =====
+$sideCardActions = '<button class="btn btn-sm btn-outline">Action</button>';
 @endphp
 
 <!DOCTYPE html>
@@ -274,7 +277,7 @@ $code_range = "<x-range name=\"volume\" label=\"Volume\"\n    :min=\"0\" :max=\"
                     <x-card title="Standard Card" description="The default card variant with normal padding and subtle shadow. Perfect for content sections." badge="New" badge-color="primary"><p class="text-xs text-base-content/60">Normal variant with badge and shadow.</p></x-card>
                     <x-card variant="compact" title="Compact Card" description="Less padding for dense layouts and dashboard widgets." image="https://picsum.photos/seed/card1/400/250" badge="Compact" badge-color="secondary" />
                     <x-card variant="bordered" title="Bordered Card" description="Emphasized borders instead of shadow. Great for settings panels." icon="⚙️" shadow="none"><p class="text-xs text-base-content/60">Bordered with icon header, no shadow.</p></x-card>
-                    <x-card variant="side" title="Side Card" image="https://picsum.photos/seed/card2/200/200" description="Image beside content on desktop, stacked on mobile." badge="Side" badge-color="accent" actions="<x-button size='sm'>Action</x-button>" />
+                    <x-card variant="side" title="Side Card" image="https://picsum.photos/seed/card2/200/200" description="Image beside content on desktop, stacked on mobile." badge="Side" badge-color="accent" :actions="$sideCardActions" />
                 </div>
                 <div class="flex justify-end mb-4"><button @click="toggleCode('card-code')" class="flex items-center gap-1 text-[10px] text-primary/60 hover:text-primary transition-colors"><span x-text="showCode['card-code'] ? 'Hide' : 'Show'"></span> Code</button></div>
                 <div x-show="showCode['card-code']" x-cloak x-collapse.duration.200ms class="mb-2">@include('partials.codeblock', ['id' => 'card', 'code' => $code_card, 'lang' => 'blade'])</div>
@@ -323,9 +326,9 @@ $code_range = "<x-range name=\"volume\" label=\"Volume\"\n    :min=\"0\" :max=\"
                 <div class="flex items-center gap-2 mb-1"><span class="rounded-selector bg-gradient-to-r from-primary/10 to-secondary/10 px-2 py-0.5 text-[10px] font-medium text-primary border border-primary/10">x-modal</span><h2 class="text-xl font-bold">Modals</h2></div>
                 <p class="text-xs text-base-content/40 mb-5">5 sizes · focus trap · escape to close · backdrop blur</p>
                 <div class="flex flex-wrap gap-2 mb-2 interactive-demo">
-                    <x-modal size="sm" title="Small Modal"><x-slot:trigger><x-button variant="outline" size="sm">Small</x-button></x-slot:trigger><p class="text-xs text-base-content/70">Small modal with minimal content.</p><x-slot:footer><x-button size="sm" variant="ghost" @click="open = false">Cancel</x-button><x-button size="sm" @click="open = false">Confirm</x-button></x-slot:footer></x-modal>
-                    <x-modal size="lg" title="Appointment Form"><x-slot:trigger><x-button variant="outline" size="sm">Large</x-button></x-slot:trigger><p class="text-xs text-base-content/70 mb-4">Large modal with form content.</p><div class="space-y-3"><x-input name="name" label="Full Name" placeholder="John Doe" /><x-input name="email" label="Email" placeholder="john@example.com" /><x-select name="dept" label="Department" placeholder="Select..." :options="['cardio' => 'Cardiology', 'neuro' => 'Neurology']" /></div><x-slot:footer><x-button size="sm" variant="ghost" @click="open = false">Cancel</x-button><x-button size="sm" @click="open = false">Submit</x-button></x-slot:footer></x-modal>
-                    <x-modal title="No Footer" size="sm"><x-slot:trigger><x-button variant="soft" size="sm">No Footer</x-button></x-slot:trigger><p class="text-xs text-base-content/70">No footer — just title, close button, and body.</p></x-modal>
+                    <x-modal size="sm" title="Small Modal">@slot('trigger')<x-button variant="outline" size="sm">Small</x-button>@endslot<p class="text-xs text-base-content/70">Small modal with minimal content.</p>@slot('footer')<x-button size="sm" variant="ghost" @click="open = false">Cancel</x-button><x-button size="sm" @click="open = false">Confirm</x-button>@endslot</x-modal>
+                    <x-modal size="lg" title="Appointment Form">@slot('trigger')<x-button variant="outline" size="sm">Large</x-button>@endslot<p class="text-xs text-base-content/70 mb-4">Large modal with form content.</p><div class="space-y-3"><x-input name="name" label="Full Name" placeholder="John Doe" /><x-input name="email" label="Email" placeholder="john@example.com" /><x-select name="dept" label="Department" placeholder="Select..." :options="['cardio' => 'Cardiology', 'neuro' => 'Neurology']" /></div>@slot('footer')<x-button size="sm" variant="ghost" @click="open = false">Cancel</x-button><x-button size="sm" @click="open = false">Submit</x-button>@endslot</x-modal>
+                    <x-modal title="No Footer" size="sm">@slot('trigger')<x-button variant="soft" size="sm">No Footer</x-button>@endslot<p class="text-xs text-base-content/70">No footer — just title, close button, and body.</p></x-modal>
                 </div>
                 <div class="flex justify-end mb-4"><button @click="toggleCode('modal-code')" class="flex items-center gap-1 text-[10px] text-primary/60 hover:text-primary transition-colors"><span x-text="showCode['modal-code'] ? 'Hide' : 'Show'"></span> Code</button></div>
                 <div x-show="showCode['modal-code']" x-cloak x-collapse.duration.200ms class="mb-2">@include('partials.codeblock', ['id' => 'modal', 'code' => $code_modal, 'lang' => 'blade'])</div>
@@ -336,12 +339,15 @@ $code_range = "<x-range name=\"volume\" label=\"Volume\"\n    :min=\"0\" :max=\"
                 <div class="flex items-center gap-2 mb-1"><span class="rounded-selector bg-gradient-to-r from-primary/10 to-secondary/10 px-2 py-0.5 text-[10px] font-medium text-primary border border-primary/10">x-tabs</span><h2 class="text-xl font-bold">Tabs</h2></div>
                 <p class="text-xs text-base-content/40 mb-5">4 variants · Alpine transitions · disabled tabs · icons</p>
                 <div class="rounded-box border border-base-200/80 bg-base-100 p-5 shadow-sm mb-2 interactive-demo">
-                    <x-tabs variant="underline" :tabs="[
-                        ['id' => 'details', 'label' => ' Details', 'content' => '<p class=\"text-xs text-base-content/70\">Tab content for Details with smooth transitions.</p>'],
-                        ['id' => 'settings', 'label' => ' Settings', 'content' => '<p class=\"text-xs text-base-content/70\">Settings tab panel with fade animation.</p>'],
-                        ['id' => 'disabled', 'label' => ' Disabled', 'disabled' => true, 'content' => ''],
-                        ['id' => 'activity', 'label' => ' Activity', 'content' => '<p class=\"text-xs text-base-content/70\">Activity and log content goes here.</p>'],
-                    ]" active="details" />
+                    @php
+                        $demoTabs = [
+                            ['id' => 'details', 'label' => ' Details', 'content' => '<p class="text-xs text-base-content/70">Tab content for Details with smooth transitions.</p>'],
+                            ['id' => 'settings', 'label' => ' Settings', 'content' => '<p class="text-xs text-base-content/70">Settings tab panel with fade animation.</p>'],
+                            ['id' => 'disabled', 'label' => ' Disabled', 'disabled' => true, 'content' => ''],
+                            ['id' => 'activity', 'label' => ' Activity', 'content' => '<p class="text-xs text-base-content/70">Activity and log content goes here.</p>'],
+                        ];
+                    @endphp
+                    <x-tabs variant="underline" :tabs="$demoTabs" active="details" />
                 </div>
                 <div class="flex justify-end mb-4"><button @click="toggleCode('tab-code')" class="flex items-center gap-1 text-[10px] text-primary/60 hover:text-primary transition-colors"><span x-text="showCode['tab-code'] ? 'Hide' : 'Show'"></span> Code</button></div>
                 <div x-show="showCode['tab-code']" x-cloak x-collapse.duration.200ms class="mb-2">@include('partials.codeblock', ['id' => 'tab', 'code' => $code_tab, 'lang' => 'blade'])</div>
@@ -546,9 +552,23 @@ $code_range = "<x-range name=\"volume\" label=\"Volume\"\n    :min=\"0\" :max=\"
                 <div class="flex items-center gap-2 mb-1"><span class="rounded-selector bg-gradient-to-r from-primary/10 to-secondary/10 px-2 py-0.5 text-[10px] font-medium text-primary border border-primary/10">x-indicator</span><h2 class="text-xl font-bold">Indicators</h2></div>
                 <p class="text-xs text-base-content/40 mb-5">4 positions · badge colors · notification dot</p>
                 <div class="flex flex-wrap items-center gap-6 mb-2 interactive-demo">
-                    <x-indicator position="top-end" color="error"><x-slot:trigger><x-button size="sm" variant="outline">3</x-button></x-slot:trigger>Notifications</x-indicator>
-                    <x-indicator position="top-start" color="primary"><x-slot:trigger><x-avatar initials="JD" size="md" /></x-slot:trigger></x-indicator>
-                    <x-indicator position="bottom-end" color="success"><x-slot:trigger><x-button size="sm" variant="outline">✓</x-button></x-slot:trigger>Verified</x-indicator>
+                    <x-indicator position="top-end" color="error">
+                        @slot('trigger')
+                            <x-button size="sm" variant="outline">3</x-button>
+                        @endslot
+                        Notifications
+                    </x-indicator>
+                    <x-indicator position="top-start" color="primary">
+                        @slot('trigger')
+                            <x-avatar initials="JD" size="md" />
+                        @endslot
+                    </x-indicator>
+                    <x-indicator position="bottom-end" color="success">
+                        @slot('trigger')
+                            <x-button size="sm" variant="outline">✓</x-button>
+                        @endslot
+                        Verified
+                    </x-indicator>
                 </div>
                 <div class="flex justify-end mb-4"><button @click="toggleCode('indicator-code')" class="flex items-center gap-1 text-[10px] text-primary/60 hover:text-primary transition-colors"><span x-text="showCode['indicator-code'] ? 'Hide' : 'Show'"></span> Code</button></div>
                 <div x-show="showCode['indicator-code']" x-cloak x-collapse.duration.200ms class="mb-2">@include('partials.codeblock', ['id' => 'indicator', 'code' => $code_indicator, 'lang' => 'blade'])</div>

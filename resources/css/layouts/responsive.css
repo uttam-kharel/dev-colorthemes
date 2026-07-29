@@ -1,0 +1,359 @@
+/* =============================================
+   📱 Mobile-First Responsive Utilities
+   ============================================= */
+
+/* ─── Breakpoint Reference (Tailwind v4) ───
+ * Base: 0px+    (mobile first — no media query)
+ * sm:   640px+  (large phones, landscape)
+ * md:   768px+  (tablets)
+ * lg:   1024px+ (desktops)
+ * xl:   1280px+ (large desktops)
+ * 2xl:  1536px+ (extra large)
+ */
+
+/* ─── Stack → Row (the most common pattern) ─── */
+@utility r-stack-sm {
+    display: flex;
+    flex-direction: column;
+}
+@media (width >= 640px) {
+    .r-stack-sm {
+        flex-direction: row;
+    }
+}
+@utility r-stack-md {
+    display: flex;
+    flex-direction: column;
+}
+@media (width >= 768px) {
+    .r-stack-md {
+        flex-direction: row;
+    }
+}
+
+/* ─── Responsive Grid Generators ─── */
+@utility r-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+@media (width >= 640px) { .r-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+@utility r-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+@media (width >= 640px) { .r-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (width >= 1024px) { .r-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+@utility r-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+@media (width >= 640px) { .r-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (width >= 1024px) { .r-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+/* ─── Responsive Sidebar (off-canvas mobile → fixed desktop) ─── */
+@utility r-sidebar-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100dvh;
+}
+@media (width >= 1024px) {
+    .r-sidebar-layout {
+        grid-template-columns: 16rem 1fr;
+    }
+}
+
+/* ─── Responsive Holy Grail ─── */
+@utility r-holy-grail {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100dvh;
+}
+.r-holy-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    flex: 1;
+}
+@media (width >= 768px) {
+    .r-holy-body {
+        grid-template-columns: 12rem 1fr;
+    }
+}
+@media (width >= 1024px) {
+    .r-holy-body {
+        grid-template-columns: 14rem 1fr 14rem;
+    }
+}
+
+/* ─── Responsive Stats Grid ─── */
+@utility r-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+@media (width >= 640px) { .r-stats { grid-template-columns: repeat(4, 1fr); } }
+
+/* ─── Responsive Split Screen ─── */
+@utility r-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 20rem;
+}
+@media (width >= 768px) {
+    .r-split {
+        grid-template-columns: 1fr 1fr;
+        min-height: 30rem;
+    }
+}
+
+/* ─── Responsive Multi-Column Text ─── */
+@utility r-columns {
+    columns: 1;
+    column-gap: 2rem;
+}
+@media (width >= 768px) { .r-columns { columns: 2; } }
+@media (width >= 1024px) { .r-columns { columns: 3; } }
+
+/* ─── Responsive Padding (fluid) ─── */
+@utility r-p {
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+@utility r-px {
+    padding-left: clamp(0.75rem, 3vw, 2rem);
+    padding-right: clamp(0.75rem, 3vw, 2rem);
+}
+@utility r-py {
+    padding-top: clamp(1rem, 3vw, 3rem);
+    padding-bottom: clamp(1rem, 3vw, 3rem);
+}
+
+/* ─── Responsive Gap ─── */
+@utility r-gap {
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+/* ─── Responsive Font Size (fluid typography) ─── */
+@utility r-text-xs {
+    font-size: clamp(0.625rem, 1.5vw, 0.75rem);
+}
+@utility r-text-sm {
+    font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+}
+@utility r-text-base {
+    font-size: clamp(0.875rem, 2vw, 1rem);
+}
+@utility r-text-lg {
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+}
+@utility r-text-xl {
+    font-size: clamp(1.125rem, 3vw, 1.5rem);
+}
+@utility r-text-2xl {
+    font-size: clamp(1.25rem, 4vw, 2rem);
+}
+@utility r-text-3xl {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+@utility r-text-4xl {
+    font-size: clamp(1.75rem, 6vw, 3rem);
+}
+
+/* ─── Responsive Widths ─── */
+@utility r-w-full {
+    width: 100%;
+}
+@media (width >= 640px) { .r-w-full { width: auto; } }
+@utility r-w-sm {
+    width: 100%;
+}
+@media (width >= 640px) { .r-w-sm { width: 24rem; /* 384px */ } }
+@utility r-w-md {
+    width: 100%;
+}
+@media (width >= 768px) { .r-w-md { width: 28rem; /* 448px */ } }
+
+/* ─── Hide/Show Responsive ─── */
+@utility r-hide-mobile {
+    display: none;
+}
+@media (width >= 768px) { .r-hide-mobile { display: revert; } }
+
+@utility r-show-mobile {
+    display: revert;
+}
+@media (width >= 768px) { .r-show-mobile { display: none; } }
+
+/* ─── Responsive Border ─── */
+@utility r-border-x {
+    border-left: none;
+    border-right: none;
+}
+@media (width >= 768px) {
+    .r-border-x {
+        border-left: 1px solid var(--color-base-200);
+        border-right: 1px solid var(--color-base-200);
+    }
+}
+
+/* ─── Touch-Friendly (mobile UX) ─── */
+@utility touch-target {
+    min-height: 2.75rem;  /* 44px — Apple HIG minimum */
+    min-width: 2.75rem;
+}
+@utility touch-gap {
+    gap: 0.75rem;  /* minimum 12px gap between touch targets */
+}
+
+/* ─── Responsive Card Grid (mobile-first) ─── */
+@utility r-card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+@media (width >= 640px) {
+    .r-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+}
+@media (width >= 1024px) {
+    .r-card-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+}
+@media (width >= 1280px) {
+    .r-card-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+/* ─── Responsive Nav (mobile hamburger → desktop row) ─── */
+@utility r-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+@media (width >= 768px) {
+    .r-nav {
+        flex-direction: row;
+        gap: 1rem;
+        align-items: center;
+    }
+}
+
+/* ─── Responsive Footer ─── */
+@utility r-footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: center;
+}
+@media (width >= 640px) {
+    .r-footer {
+        grid-template-columns: repeat(2, 1fr);
+        text-align: left;
+    }
+}
+@media (width >= 1024px) {
+    .r-footer {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ─── Responsive Table Wrapper ─── */
+@utility r-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 calc(-1 * clamp(0.75rem, 3vw, 2rem));  /* negative margin to allow full-width scroll */
+    padding: 0 clamp(0.75rem, 3vw, 2rem);
+}
+
+/* ─── Responsive Modal (fullscreen mobile → centered desktop) ─── */
+@utility r-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;  /* slide up from bottom on mobile */
+    justify-content: center;
+    z-index: 50;
+}
+@media (width >= 640px) {
+    .r-modal {
+        align-items: center;
+        padding: 2rem;
+    }
+}
+
+/* ─── Responsive Images ─── */
+@utility r-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+@media (width >= 640px) { .r-img { width: auto; } }
+
+/* ─── Safe Area Insets (notch phones) ─── */
+@supports (padding: env(safe-area-inset-top)) {
+    .safe-top { padding-top: env(safe-area-inset-top); }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    .safe-left { padding-left: env(safe-area-inset-left); }
+    .safe-right { padding-right: env(safe-area-inset-right); }
+}
+
+/* ─── Container Query Demo ─── */
+@utility cq-card {
+    container-type: inline-size;
+    container-name: card;
+}
+@container card (min-width: 400px) {
+    .cq-card-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+}
+
+/* ─── Responsive Bottom Nav (mobile) → Side Nav (desktop) ─── */
+@utility r-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 0.5rem;
+    background: var(--color-base-100);
+    border-top: 1px solid var(--color-base-200);
+    z-index: 40;
+}
+@media (width >= 768px) {
+    .r-bottom-nav {
+        position: static;
+        flex-direction: column;
+        border-top: none;
+        border-right: 1px solid var(--color-base-200);
+        padding: 1rem;
+        height: 100%;
+        justify-content: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+/* ─── Responsive Centered Container ─── */
+@utility r-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1rem, 4vw, 2rem);
+    padding-right: clamp(1rem, 4vw, 2rem);
+}
+@media (width >= 640px) { .r-container { max-width: 640px; } }
+@media (width >= 768px) { .r-container { max-width: 768px; } }
+@media (width >= 1024px) { .r-container { max-width: 1024px; } }
+@media (width >= 1280px) { .r-container { max-width: 1280px; } }
